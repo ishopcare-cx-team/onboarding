@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CX 동/역동석 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#5b8ec7;--brand-d:#3b6ea5;--brand-l:#e5f0fa;--brand-b:#85afd6;--brand-xl:#f0f6fc;
+  --t1:#111827;--t2:#4b5563;--t3:#9ca3af;
+  --bg:#f7fafd;--sur:#fff;--sur2:#f3f4f6;--bor:#e5e7eb;
+  --ok:#10b981;--ok-b:#ecfdf5;--warn-b:#fffbeb;--warn:#b45309;--bad:#dc2626;--bad-b:#fef2f2;
+  --sw:272px;--r:10px;--rl:14px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;font-size:14px;line-height:1.6}
+.app{display:flex;min-height:100vh}
+
+/* 사이드바 */
+.sb{width:var(--sw);flex-shrink:0;background:var(--brand-xl);color:var(--t1);border-right:2px solid var(--brand);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:50;display:flex;flex-direction:column}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:#b8d4ef;border-radius:99px}
+.sb-head{padding:22px 18px 12px}
+.sb-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sb-badge{width:34px;height:34px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.sb-lt{font-size:14px;font-weight:700}.sb-ls{font-size:11px;color:var(--brand-b);margin-top:1px}
+.sb-welcome{background:var(--brand-l);border:1px solid var(--brand-b);border-radius:12px;padding:13px}
+.sb-wt{font-size:14px;font-weight:700;line-height:1.4;margin-bottom:5px}
+.sb-wd{font-size:11.5px;color:#777;line-height:1.7}
+.sb-sec{margin:0 18px 12px;background:#fff;border:1px solid var(--brand-b);border-radius:12px;padding:13px}
+.sb-slbl{font-size:11px;font-weight:700;color:var(--brand-d);letter-spacing:.04em;margin-bottom:9px}
+.sb-nav{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:var(--r);cursor:pointer;font-size:12.5px;font-weight:500;border:none;background:none;color:var(--t1);width:100%;text-align:left;font-family:inherit}
+.sb-nav:hover{background:var(--brand-xl)}
+.sb-dot{width:6px;height:6px;border-radius:50%;background:#b8d4ef;flex-shrink:0}
+.sb-nav.done .sb-dot{background:var(--ok)}
+.sb-nav .cnt{margin-left:auto;font-size:11px;color:var(--t3)}
+.sb-tab{display:flex;align-items:center;gap:10px;width:100%;padding:10px 11px;border-radius:10px;border:1px solid var(--bor);background:#fff;cursor:pointer;font-family:inherit;text-align:left;margin-bottom:6px;transition:.15s}
+.sb-tab:last-child{margin-bottom:0}
+.sb-tab:hover{border-color:var(--brand-b)}
+.sb-tab.on{border:2px solid var(--brand);background:var(--brand-l);padding:9px 10px}
+.sb-tab-ico{font-size:18px;flex-shrink:0}
+.sb-tab-txt{display:flex;flex-direction:column;min-width:0}
+.sb-tab-t{font-size:13px;font-weight:700;color:var(--t1)}
+.sb-tab.on .sb-tab-t{color:var(--brand-d)}
+.sb-tab-s{font-size:11px;color:var(--t3)}
+.sb-reset{width:100%;padding:7px;border-radius:8px;border:1px solid #fca5a5;background:var(--bad-b);color:var(--bad);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.sb-reset:hover{background:#fee2e2}
+.sb-note{font-size:10.5px;color:var(--t3);line-height:1.6;margin-top:7px}
+
+/* 사이드바 접기 */
+.sb,.main{transition:width .2s ease,margin-left .2s ease}
+.sb-toggle{margin-left:auto;width:28px;height:28px;border-radius:8px;border:1px solid var(--brand-b);background:#fff;color:var(--brand-d);font-size:15px;font-weight:700;cursor:pointer;flex-shrink:0;line-height:1;font-family:inherit}
+.sb-toggle:hover{background:var(--brand-l)}
+body.sb-col{--sw:72px}
+body.sb-col .sb-head{padding:18px 12px 10px}
+body.sb-col .sb-logo{flex-direction:column;gap:10px;margin-bottom:6px}
+body.sb-col .sb-toggle{margin-left:0}
+body.sb-col .sb-name,body.sb-col .sb-welcome,body.sb-col .sb-slbl,body.sb-col .sb-tab-txt,body.sb-col .sb-manage{display:none}
+body.sb-col .sb-sec{margin:0 10px 10px;padding:8px 6px;border:none;background:transparent}
+body.sb-col .sb-tab{justify-content:center;padding:10px 0}
+body.sb-col .sb-tab.on{padding:9px 0}
+@media (max-width:900px){
+  body.sb-col{--sw:100%}
+  body.sb-col .sb-logo{flex-direction:row}
+  body.sb-col .sb-toggle{margin-left:auto}
+  body.sb-col .sb-name{display:block}
+  body.sb-col .sb-sec{display:flex;gap:8px;margin:0 16px 12px;padding:0}
+  body.sb-col .sb-tab{margin-bottom:0;flex:1}
+}
+/* 메인 */
+.main{margin-left:var(--sw);flex:1;display:flex;flex-direction:column;min-height:100vh;min-width:0}
+.topbar{background:var(--sur);border-bottom:1px solid var(--bor);padding:0 24px;height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;box-shadow:0 1px 3px rgba(0,0,0,.04);gap:12px}
+.bc{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pw{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.pt{width:140px;height:5px;background:var(--sur2);border-radius:99px;overflow:hidden}
+.pf{height:100%;background:var(--brand);border-radius:99px;transition:width .4s;width:0%}
+.ptxt{font-size:12px;font-weight:600;color:var(--brand-d);white-space:nowrap}
+.content{padding:22px 24px 80px;max-width:1200px;width:100%}
+
+/* 탭 */
+.pane{display:none}.pane.on{display:block}
+
+/* 안내 콜아웃 */
+.intro{background:var(--brand-l);border:1px solid var(--brand-b);border-radius:var(--rl);padding:16px 18px;margin-bottom:12px}
+.intro-t{font-size:15px;font-weight:700;margin-bottom:6px}
+.intro p{font-size:13px;color:var(--t2);line-height:1.75}
+.intro p+p{margin-top:6px}
+.intro b{color:var(--brand-d)}
+.howto{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.howto-box{border-radius:var(--rl);padding:14px 16px;border:1px solid}
+.howto-box.good{background:var(--ok-b);border-color:#a7f3d0}
+.howto-box.bad{background:var(--bad-b);border-color:#fecaca}
+.howto-t{font-size:12.5px;font-weight:700;margin-bottom:6px}
+.howto-box.good .howto-t{color:#047857}.howto-box.bad .howto-t{color:#b91c1c}
+.howto ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.howto li{font-size:12.5px;color:var(--t2);line-height:1.6;padding-left:12px;position:relative}
+.howto li::before{content:'';position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
+.howto li b{color:var(--t1)}
+
+/* 카드(접기) */
+.sec-label{font-size:12px;font-weight:700;color:var(--brand-d);margin:6px 2px 10px;display:flex;align-items:center;gap:8px}
+.sec-label::after{content:'';flex:1;height:1px;background:#d5e5f5}
+.card{background:var(--sur);border:1px solid var(--bor);border-radius:var(--rl);margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.04);overflow:hidden;scroll-margin-top:70px}
+.ch{padding:14px 18px;border-bottom:1px solid var(--bor);display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;gap:10px}
+.chl{display:flex;align-items:center;gap:10px;min-width:0}
+.cnum{width:34px;height:34px;border-radius:9px;background:var(--brand-l);color:var(--brand-d);font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ctit{font-size:14px;font-weight:700}
+.csub{font-size:11.5px;color:var(--t3)}
+.cbadge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--sur2);color:var(--t3);white-space:nowrap}
+.cbadge.done{background:var(--ok-b);color:var(--ok)}
+.ctog{color:var(--t3);font-size:12px;transition:.2s;flex-shrink:0}
+.card.col .ctog{transform:rotate(-90deg)}
+.card.col .ch{border-bottom:none}
+.cb{padding:8px 14px 14px}
+.card.col .cb{display:none}
+
+/* 체크 항목 */
+.step{border-radius:10px;padding:10px 10px;cursor:pointer;transition:background .12s;border-bottom:1px solid #f1f4f8}
+.step:last-child{border-bottom:none}
+.step:hover{background:#fafcfe}
+.step-top{display:flex;align-items:flex-start;gap:10px}
+.tcb{width:18px;height:18px;border-radius:5px;border:1.5px solid #c9d6e3;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;background:#fff;transition:.15s}
+.step.ck .tcb{background:var(--brand);border-color:var(--brand)}
+.step.ck .tcb::after{content:'';width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+.sbody{flex:1;min-width:0}
+.stag{display:inline-block;font-size:10px;font-weight:700;color:var(--brand-d);background:var(--brand-l);border-radius:5px;padding:1px 6px;margin-bottom:3px}
+.stitle{font-size:13.5px;font-weight:600;line-height:1.5}
+.spoint{font-size:12.5px;color:var(--t2);line-height:1.65;margin-top:2px;white-space:pre-line}
+.step.ck .stitle{color:var(--t3);text-decoration:line-through}
+.step.ck .spoint,.step.ck .roles{opacity:.55}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0 28px}
+.role{border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.6;white-space:pre-line}
+.role-l{display:block;font-size:10.5px;font-weight:700;margin-bottom:2px}
+.role.tr{background:#f5f3ff;color:#4c1d95}.role.tr .role-l{color:#6d28d9}
+.role.nw{background:#fff7ed;color:#7c2d12}.role.nw .role-l{color:#c2410c}
+.memo-btn{flex-shrink:0;padding:2px 8px;border-radius:6px;border:1px solid var(--bor);background:#fff;cursor:pointer;font-size:10.5px;font-weight:500;color:var(--t3);margin-top:2px;white-space:nowrap;font-family:inherit}
+.memo-btn:hover{border-color:var(--brand);color:var(--brand-d)}
+.memo-btn.has-memo{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8;animation:memoPulse 1.8s ease-in-out infinite}
+@keyframes memoPulse{0%,100%{box-shadow:0 0 0 0 rgba(59,130,246,.35)}50%{box-shadow:0 0 0 4px rgba(59,130,246,0)}}
+.memo-form,.memo-view{display:none;margin:8px 0 0 28px}
+.memo-form.open,.memo-view.open{display:block}
+.memo-ta{width:100%;border:1px solid var(--bor);border-radius:8px;padding:8px 10px;font-size:12.5px;font-family:inherit;resize:none;outline:none;background:var(--sur2);min-height:56px;overflow:hidden;line-height:1.6;color:var(--t1)}
+.memo-ta:focus{border-color:var(--brand);background:#fff}
+.memo-actions{display:flex;gap:6px;margin-top:5px}
+.memo-save{padding:4px 12px;background:var(--brand);color:#fff;border:none;border-radius:6px;font-size:11.5px;font-weight:500;cursor:pointer;font-family:inherit}
+.memo-cancel{padding:4px 12px;background:var(--sur2);border:1px solid var(--bor);border-radius:6px;font-size:11.5px;cursor:pointer;color:var(--t2);font-family:inherit}
+.memo-bubble{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:8px 10px;font-size:12.5px;color:#1e3a8a;display:flex;align-items:flex-start;gap:6px}
+.memo-bubble-text{flex:1;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.memo-edit{flex-shrink:0;font-size:10.5px;color:var(--brand-d);background:none;border:none;cursor:pointer;padding:0 2px;font-family:inherit}
+
+/* 운영 기준 */
+.rule{padding:12px 6px;border-bottom:1px solid #f1f4f8}
+.rule:last-child{border-bottom:none}
+.rule-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rule-name{font-size:13.5px;font-weight:700}
+.rule-desc{font-size:12.5px;color:var(--t2);line-height:1.65;margin-top:3px;white-space:pre-line}
+.rule-notes{list-style:none;margin-top:7px;display:flex;flex-direction:column;gap:5px}
+.rule-notes li{background:var(--warn-b);border-left:3px solid #fbbf24;border-radius:0 7px 7px 0;padding:6px 10px;font-size:12.5px;color:#78350f;line-height:1.6;white-space:pre-line}
+.rule-notes li.strong{background:var(--bad-b);border-left-color:#f87171;color:#7f1d1d;font-weight:500}
+.mac{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:#eef2ff;color:#3730a3;border-radius:4px;padding:1px 5px;white-space:nowrap}
+
+/* 표 */
+.card .cb.tb-body{padding:0}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.gt{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55}
+table.gt th{background:var(--brand-xl);color:var(--brand-d);font-weight:700;font-size:11.5px;text-align:left;padding:8px 10px;border-bottom:1px solid #d5e5f5;white-space:nowrap}
+table.gt td{padding:8px 10px;border-bottom:1px solid #eef2f6;vertical-align:top;color:var(--t2)}
+table.gt td.strong-t{color:var(--t1);font-weight:600}
+table.gt td.cat{background:#f8fbfe;color:var(--brand-d);font-weight:700;border-right:1px solid #eef2f6;white-space:nowrap}
+table.rules{min-width:760px}
+table.rules col.c1{width:96px}table.rules col.c2{width:150px}table.rules col.c3{width:32%}
+.nlist{list-style:none;display:flex;flex-direction:column;gap:3px}
+.nlist li{padding-left:10px;position:relative}
+.nlist li::before{content:'·';position:absolute;left:0;color:var(--t3)}
+.nlist li.strong{color:var(--bad);font-weight:600}
+.nlist li.strong::before{content:'!';font-weight:800}
+table.steps{min-width:860px}
+table.steps col.k1{width:38px}table.steps col.k2{width:62px}table.steps col.k3{width:150px}table.steps col.k7{width:74px}
+table.steps tr.srow{cursor:pointer}
+table.steps tr.srow:hover td{background:#fafcfe}
+table.steps tr.srow.ck td{color:var(--t3)}
+table.steps tr.srow.ck td.strong-t{text-decoration:line-through;color:var(--t3)}
+table.steps tr.srow.ck .tcb{background:var(--brand);border-color:var(--brand)}
+table.steps tr.srow.ck .tcb::after{content:'';width:8px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+table.steps td.c-tr{color:#4c1d95}table.steps td.c-nw{color:#7c2d12}
+table.steps th.h-tr{color:#6d28d9}table.steps th.h-nw{color:#c2410c}
+table.steps tr.grow td{background:var(--brand-l);color:var(--brand-d);font-weight:700;font-size:12px;padding:7px 10px;border-bottom:1px solid #d5e5f5;scroll-margin-top:70px}
+.steps tr.grow{cursor:pointer;user-select:none}
+.steps tr.grow:hover td{background:#dbeafe}
+.gtog{display:inline-block;margin-right:6px;font-size:11px;transition:transform .2s}
+.steps tr.grow.gcol .gtog{transform:rotate(-90deg)}
+.steps tr.ghide{display:none}
+.gcnt{float:right;font-weight:600;font-size:11px;background:#fff;border-radius:99px;padding:1px 8px;color:var(--t3)}
+.gcnt.done{color:var(--ok);background:var(--ok-b)}
+table.steps tr.mrow td{padding:0 10px;border-bottom:none}
+table.steps tr.mrow.show td{padding:2px 10px 10px;border-bottom:1px solid #eef2f6}
+table.steps tr.mrow .memo-form,table.steps tr.mrow .memo-view{margin:0 0 0 100px;max-width:640px}
+.stepno{font-size:10.5px;font-weight:700;color:var(--brand-d);background:var(--brand-l);border-radius:5px;padding:1px 6px;white-space:nowrap}
+table.steps .memo-btn{margin-top:0}
+table.steps .memo-btn.has-memo{white-space:normal;line-height:1.3}
+
+/* 채팅 스크립트 */
+.card .cb.sc-body{padding:14px}
+.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc{border:1px solid var(--bor);border-radius:12px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.sc.wide{grid-column:1 / -1}
+.sc-t{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px}
+.sc-n{width:20px;height:20px;border-radius:6px;background:var(--brand-l);color:var(--brand-d);font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.sc-tag{font-size:10.5px;font-weight:600;border-radius:99px;padding:1px 7px;background:var(--sur2);color:var(--t2)}
+.sc-tag.need{background:#fef3c7;color:#92400e}.sc-tag.skip{background:var(--ok-b);color:#047857}
+.chat{display:flex;flex-direction:column;gap:6px}
+.msg{display:flex;flex-direction:column;max-width:88%}
+.msg.c{align-self:flex-start}.msg.a{align-self:flex-end;align-items:flex-end}
+.msg-w{font-size:10.5px;font-weight:600;color:var(--t3);margin:0 4px 2px}
+.bub{font-size:12.5px;line-height:1.6;padding:7px 11px;border-radius:12px;white-space:pre-line}
+.msg.c .bub{background:var(--sur2);color:var(--t1);border-top-left-radius:4px}
+.msg.a .bub{background:var(--brand-l);color:#1e3a5f;border:1px solid #cfe0f2;border-top-right-radius:4px}
+.bub i{color:var(--t3);font-style:normal}
+.sc-note{list-style:none;display:flex;flex-direction:column;gap:4px;background:var(--warn-b);border-radius:8px;padding:8px 10px}
+.sc-note li{font-size:12px;color:#78350f;line-height:1.6;padding-left:10px;position:relative}
+.sc-note li::before{content:'·';position:absolute;left:0}
+.sc-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.sc-list li{font-size:12.5px;color:var(--t2);display:flex;gap:7px;align-items:flex-start}
+.sc-list li::before{content:'✓';color:var(--brand);font-weight:700}
+.sc-quote{background:var(--brand-xl);border-left:3px solid var(--brand);border-radius:0 10px 10px 0;padding:10px 12px;font-size:12.5px;line-height:1.75;color:#1e3a5f}
+@media (max-width:760px){.sc-grid{grid-template-columns:1fr}}
+
+.steps-guide{padding:14px 14px 4px;border-bottom:1px solid #eef2f6}
+.steps-guide .howto{margin-bottom:12px}
+.steps-guide .intro{margin-bottom:10px}
+.empty{text-align:center;padding:56px 20px;color:var(--t3);background:var(--sur);border:1px dashed #cbd5e1;border-radius:var(--rl)}
+.empty-ico{font-size:32px;margin-bottom:10px}
+.empty-t{font-size:14px;font-weight:600;margin-bottom:4px;color:var(--t2)}
+
+.toast-wrap{position:fixed;bottom:24px;right:24px;z-index:999;display:flex;flex-direction:column;gap:8px}
+.toast{background:#1f2937;color:#fff;padding:10px 16px;border-radius:var(--r);font-size:12.5px;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.15);animation:tin .25s ease}
+.toast.ok{background:#065f46}.toast.err{background:#7f1d1d}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .sb{position:static;width:100%;border-right:none;border-bottom:2px solid var(--brand)}
+  .app{flex-direction:column}
+  .main{margin-left:0}
+  .content{padding:16px 16px 60px}
+  .topbar{padding:0 16px}
+  .pt{width:80px}
+}
+@media (max-width:620px){
+  .howto,.roles{grid-template-columns:1fr}
+  .roles,.memo-form,.memo-view{margin-left:0}
+      }
+</style>
+</head>
+<body>
+<div class="toast-wrap" id="toastWrap"></div>
+<div class="app">
+<aside class="sb">
+  <div class="sb-head">
+    <div class="sb-logo">
+      <div class="sb-badge">CX</div>
+      <div class="sb-name"><div class="sb-lt">아이샵케어</div><div class="sb-ls">CX Team Training</div></div>
+      <button class="sb-toggle" id="sbToggle" title="사이드바 접기" aria-label="사이드바 접기">«</button>
+    </div>
+    <div class="sb-welcome">
+      <div class="sb-wt">🤝 채팅·콜<br>동/역동석 가이드</div>
+      <div class="sb-wd">온보딩을 마친 신규 입사자와 동석 담당자가 함께 보는 실전 가이드예요. 항목을 하나씩 체크하며 진행해 주세요 😊</div>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-slbl">동/역동석 구분</div>
+    <button class="sb-tab on" data-tab="chat" title="채팅 동/역동석"><span class="sb-tab-ico">💬</span><span class="sb-tab-txt"><span class="sb-tab-t">채팅 동/역동석</span><span class="sb-tab-s" id="chatCnt">0/23 완료</span></span></button>
+    <button class="sb-tab" data-tab="call" title="콜 동/역동석"><span class="sb-tab-ico">📞</span><span class="sb-tab-txt"><span class="sb-tab-t">콜 동/역동석</span><span class="sb-tab-s">준비 중</span></span></button>
+  </div>
+  <div class="sb-sec sb-manage">
+    <div class="sb-slbl">체크 관리</div>
+    <button class="sb-reset" id="resetBtn">현재 탭 체크·메모 초기화</button>
+    <div class="sb-note">체크와 메모는 이 브라우저에만 저장돼요. 다음 입사자가 같은 PC를 쓰면 초기화 후 시작해 주세요.</div>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="bc" id="bc">채팅 동/역동석</div>
+    <div class="pw">
+      <div class="pt"><div class="pf" id="pf"></div></div>
+      <span class="ptxt" id="ptxt">0/0</span>
+    </div>
+  </div>
+  <div class="content">
+    <!-- 채팅 -->
+    <div class="pane on" id="pane-chat">
+      <div id="rules-body"></div>
+      <div id="script-body"></div>
+      <div id="steps-body"></div>
+    </div>
+
+    <!-- 콜 -->
+    <div class="pane" id="pane-call">
+      <div class="empty">
+        <div class="empty-ico">📞</div>
+        <div class="empty-t">콜 동/역동석 가이드 준비 중</div>
+        <div>체크리스트와 운영 기준이 정리되면 이곳에 추가돼요.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+/* ───────── 데이터 ───────── */
+var CHAT_STEPS = [
+  {g:'채널톡 기본 설정', items:[
+    ['프로필 변경','고객 상담 시 실명이 노출되지 않도록 프로필 변경','프로필 셋팅 위치 안내','본인 프로필 변경'],
+    ['상태 변경 방법','상태 변경 (식사/휴식/다른업무중/교육)','식사(60분), 휴식(10분), 다른업무중, 교육 상태 변경 위치 시연','상태 변경 메뉴 위치 직접 클릭해보기'],
+    ['스케줄 변경 슬랙 공유','다른 업무 중 변경 시 #cx-스케줄 슬랙 채널 공유 필수','채팅 OB, 정리 작업 시 상태 변경 및 슬랙 메시지 작성 시연','변경 후 슬랙 채널 공유해보기'],
+    ['좌측 사이드바 화면 구조','좌측 대기열, 담당자 없음, 내 대화(진행중·보류중·종료), 상담 목록','좌측 사이드바 탭별 기능 및 채널톡 배정 방식 설명','좌측 대기열, 담당자 없음, 내 대화(진행중·보류중·종료) 의미 파악'],
+    ['우측 사이드바 화면 구조','팀 및 담당자, 태그(상담사 및 상담 유형), 고객정보, 이전 상담 목록','우측 사이드바 탭별 설명','팀 및 담당자, 태그(상담사 및 상담 유형), 고객정보, 이전 상담 목록 의미 파악'],
+    ['검색 기능','상호명, 사업자 번호 등 과거 상담 이력 및 검색법','우측 상단 검색창을 통한 기존 고객 DB 및 과거 상담 내역 조회 시연','고객 정보 검색 실습']
+  ]},
+  {g:'응대 기본', items:[
+    ['첫 응대 & 상호명 재확인','고객 정보 확인/미확인 시 응대 방법, 첫 인사 및 지연 멘트','고객정보 확인 및 지연 매크로 사용, 첫 인사 멘트 설명','고객정보 확인 및 인사 멘트 숙지하기'],
+    ['채팅 배정 수 & 수동 종료','최대 배정 수(15개) 관리 및 완료 건 즉시 수동 종료','채팅 종료 매크로 사용 시연 및 수동 종료를 통한 순환율 개선 설명','완료 건 수동 종료 프로세스 관찰'],
+    ['이동 전 채팅 0건 수칙','이동 5분 전 다른 업무 중 변경 + 채팅 0건 만들기','상태 변경 및 채팅 0건 시연','식사 출발 전 채팅 정리 및 상태 변경 확인']
+  ]},
+  {g:'매크로 · 태그 · 첨부', items:[
+    ['매크로(#) 생성 및 추가·삭제','매크로 생성 및 추가·삭제','생성·추가·삭제 방법 시연','생성·추가·삭제 직접 해보기'],
+    ['매크로(#) 검색','매크로 검색 키워드','#인사, #_고객정보확인 등 필수 매크로 활용 시연','매크로 검색 키워드 익히기'],
+    ['상담 태그 부착','우측 사이드바 상담 태그 부여 (제신고, 설치, 명의변경 등)','상담 태그 선택 위치 및 태그 방법 시연','상담 태그 선택 위치 및 태그 방법 확인'],
+    ['유형별 상담 태그','상담 유형별 태그 부착','유형별 상담 태그 및 종료X 태그 설명','문의별 상담 태그와 종료되지 않도록 종료X 태그 부착 활용 확인하기'],
+    ['파일/이미지/링크 첨부','이미지, PDF 서류 등 파일 첨부 및 링크 생성','링크 생성 및 이미지/서류 전송 방법 시연','링크 생성 및 이미지/파일 전송해보기']
+  ]},
+  {g:'처리 · 이관', items:[
+    ['상태별 처리 (종료/보류/이관)','안내완료 → 종료 / 팔로우 → 보류 / 미완료 → 담당자 없음 이관','담당자 없음 이관 시 내부대화 및 종료 안내 멘트 수칙 시연','종료, 보류, 이관 버튼 구별 관찰'],
+    ['내부대화 vs 일반대화 구분','노란색 배경의 내부대화 작성법 및 멘션','@팀원 멘션 및 노란색 내부대화 창과 일반 입력창 구분 시연','입력창 색상(노란색 = 내부) 필수 구별'],
+    ['다른 담당자에게 담당 이관','특정 팀원에게 채팅을 지정하여 직접 넘기는 방법','담당자 지정 변경 클릭 후 특정 팀원 검색하여 이관하는 법 시연','담당자 변경 기능 클릭 위치 확인']
+  ]},
+  {g:'퇴근 · 야간 이관', items:[
+    ['18시 전 대기열 1차 응대','18시 이전 대기열 접수 건까지 당일 담당자가 1차 응대 후 이관','18시 이전 대기열 탭 확인 및 1차 응대 후 이관하는 프로세스 시연','18시 전 대기열 건 응대 및 이관 수칙 숙지'],
+    ['대기열 과부하 시 지원 요청','17시 전후 대기열이 쌓일 때 #cx_업무협업 리드 태그 지원 요청','리드에게 인력 지원 요청하는 프로세스 교육','대기열 과부하 시 슬랙 지원 요청 프로세스 확인'],
+    ['퇴근 직전 지연 매크로 발송','퇴근 직전 미완료 건 1차 지연 매크로 발송 후 이관 수칙','동일 고객 중복 발송 금지 수칙 체크 및 지연 매크로 발송 시연','중복 체크 여부 및 지연 매크로 발송 방법 관찰'],
+    ['야간 이관용 1줄 요약 작성','18시 진행 건 야간 이관 시 내부대화에 핵심 1줄 요약 작성','야간 멀티응대자 배려를 위한 내부대화 단문 요약 작성 시연','야간 이관 1줄 요약 작성 양식 관찰'],
+    ['18시 이후 고객 답변 건 처리','18시 이후 고객이 추가 답변한 건에 대한 야간 담당자 역할','18시 이후 답변 건은 야간 담당자가 진행함을 설명','18시 이전 접수 건과 이후 답변 건의 구분 기준 숙지']
+  ]},
+  {g:'실전 (역동석 준비)', items:[
+    ['실제 문의 건 전체 프로세스','고객 인입부터 상호 확인 → 응대 → 태그 부착 → 종료/이관까지 전체 흐름 시연','실제 인입 채팅 [인사 → 정보 확인 → 답변 → 태그 지정 → 종료]\n전체 과정을 처음부터 끝까지 직접 보여주며 상세 안내','담당자의 전체 응대 흐름 관찰 및 질문사항 체크 (역동석 준비)']
+  ]}
+];
+
+// 운영 기준: [항목, 규칙, [유의사항...]]  (유의사항 앞에 ! 를 붙이면 강조)
+var CHAT_RULES = [
+  {g:'상태 설정', ico:'🟢', items:[
+    ['식사','점심, 저녁 식사 시 사용',['누른 시간으로부터 60분이 식사 시간입니다.','!정해진 식사 시간 이외 사용 금지']],
+    ['휴식','화장실, 흡연, 리프레시 등 10분 이내 자리를 비울 때 사용',['!동시에 2명 이상 휴식하지 않도록 해주세요.','10분이 초과되지 않도록 해주세요.']],
+    ['다른 업무 중','채팅 OB 요청, 채팅 정리',['!#cx-스케줄 채널 공유 필수']],
+    ['교육 상태','실제로 지정된 교육 일정이 있을 때만 선택 사용',['(신규 입사자의 경우) 타 팀 업무탐방 또는 직무 교육 등에 사용됩니다.']]
+  ]},
+  {g:'응대 수칙', ico:'💬', items:[
+    ['고객 정보 확인 — 확인되는 경우','채팅 매크로를 사용하여 고객 정보가 확인되었음을 안내합니다.',['{#_고객정보확인} : 감사합니다. 아이샵케어입니다. (상호명) 확인되었습니다.','당일 재인입되는 경우는 고객 정보를 재확인하지 않습니다.']],
+    ['고객 정보 확인 — 확인되지 않는 경우','채팅 매크로를 사용하여 고객 정보를 확인합니다.',['{#인사_고객정보확인} 매크로 사용']],
+    ['채팅 배정 수','채팅 배정 개수 제한',['3개월 미만 : 채팅 배정 수 15개','3개월 이상 : 채팅 배정 수 20개']],
+    ['채팅 순환','안내 완료 건 즉시 수동 종료',['채팅 순환을 위해 안내 완료된 채팅은 바로 종료해주세요.']],
+    ['첫 응대시간','채팅 첫 응대시간은 10분 이내',['10분 이내 응대 불가 시 {#인사_응답지연} 매크로를 이용하여 1차 지연 안내']],
+    ['띄어쓰기 · 맞춤법','불필요한 문단 나눔하지 말기',['오타 시 "조금 전 오타가 있어 정정 안내드립니다." 멘트 사용 후 이어서 안내']],
+    ['응대 시 OB','상담 도중 "전화 주세요"라고 말씀하시는 경우 직접 연락드리기',['!고객센터로 연락 달라는 안내는 금지합니다.']],
+    ['이모티콘','채팅 상담 시 이모티콘 사용 제한',['" ! " , " :) " , " 🙇‍♀️ " 만 사용 가능']]
+  ]},
+  {g:'이동 시', ico:'🚶', items:[
+    ['리프레시 & 점심 이동','이동 시작 5분 전 상태를 다른 업무 중으로 변경 후 정리',['!채팅을 보유한 상태로 자리 이동 절대 금지합니다.']],
+    ['이동 전 채팅 정리','이동 전 본인 배정 채팅 0건 유지 원칙',['본인이 직접 팔로업이 필요한 경우 보류중으로 관리해주세요.']]
+  ]},
+  {g:'상담 처리', ico:'🗂️', items:[
+    ['처리 구분 기준','안내 완료 건 → 즉시 수동 종료 / 팔로우 필요 건 → 보류 처리',['완료 건을 보유한 채 방치하지 않기']],
+    ['상담 태그','상담 종료 시 문의 유형별(제신고, 설치, 명의변경 등) 태그 부착',['통계 및 추후 이력 확인용으로 필수 부여','!주요 문의 딱 1개만 달아주세요.']]
+  ]},
+  {g:'퇴근', ico:'🌇', items:[
+    ['퇴근 전 대기열 처리','18시 이전 대기열 접수 건까지 당일 담당자가 1차 응대 후 이관',['!본인 응대 건만 처리하고 퇴근 금지 (18시 전 접수 대기 건까지 포함)']],
+    ['대기열 과부하 시','17시 전후 대기열 과부하 시 혼자 처리하지 않고 리드에게 지원 요청',['리드 태그 후 지원 및 추가 인력 배치 요청 커뮤니케이션','지원 요청은 17시 전후로 #cx_업무협업 채널에 @리드 태그']],
+    ['퇴근 직전 신규 문의','1차 지연 안내 매크로 발송 후 담당자 이관',['!동일 고객에게 지연 매크로 중복 발송 절대 금지']]
+  ]},
+  {g:'야간 이관', ico:'🌙', items:[
+    ['야간 담당자 이관','18시까지 진행한 채팅을 야간 담당자에게 이관 시 내부대화 1줄 요약 필수',['!담당자의 빠른 상황 파악과 콜 응대에 직접적인 영향을 주는 부분이니, 반드시 내부대화에 핵심 내용을 남긴 뒤 이관해 주세요.']],
+    ['내부대화 작성 예시','상세하게 정리할 필요는 없으며, 핵심 내용만 한 줄로 기재',['EX) 복수가맹 제신고 건 / 방문 설치 접수 필요 / 명의변경 서류 문의']],
+    ['18시 이후 고객 답변','18시 이후 고객이 추가로 답변한 건은 야간 담당자가 진행',[]]
+  ]}
+];
+
+// 채팅 스크립트: msgs [c=고객 | a=상담원, 텍스트], note=[...], list=[...], quote=''
+var CHAT_SCRIPTS = [
+  {t:'단순 문의 → 정보 확인 없이 바로 안내', tag:['skip','확인 생략'], msgs:[
+    ['c','토스포스 예약 기능 알려주세요.'],
+    ['a','안녕하세요, 아이샵케어입니다. 네, 토스포스 예약 기능 안내해 드릴게요.']
+  ]},
+  {t:'최초 문의 (정보 확인 필요)', tag:['need','정보 확인'], msgs:[
+    ['c','저희 계약조건 확인하고 싶어요.'],
+    ['a','안녕하세요, 아이샵케어입니다. 해당 내용은 가맹점 확인 후 안내가 가능합니다. 본인 확인을 위해 아래 정보를 남겨주세요.\n- 사업자번호:\n- 대표자 성함: (모르시면 매장 상세주소)']
+  ], note:[
+    '정보 확인이 필요한 문의일 때만 템플릿을 발송합니다.',
+    '대표자 성함을 모르면 매장 상세주소로 확인하고, 사업자번호를 모르면 매장 정보 확인 방법(6번)을 안내합니다.',
+    '확인이 안 되면 단순 문의만 안내합니다.',
+    '제신고 신청·계약서 작성·해지 등 처리 업무일 때만 "요청하시는 분이 대표자님 본인이실까요?"로 대표자 여부를 확인합니다.'
+  ]},
+  {t:'단순 문의 → 정보 확인 필요 문의로 전환될 때', tag:['need','정보 확인'], msgs:[
+    ['c','토스포스 예약 기능 알려주세요.'],
+    ['a','안녕하세요, 아이샵케어입니다. 네, 토스포스 예약 기능 안내해 드릴게요. <i>(안내 진행)</i>'],
+    ['c','아, 그리고 저희 이번 달 거래내역도 확인할 수 있을까요?'],
+    ['a','네, 거래내역은 가맹점 확인 후 안내가 가능해서요. 본인 확인을 위해 사업자 번호와 대표자 성함 남겨주시겠어요?']
+  ], note:['확인이 완료된 시점부터 당일 23:59까지 재확인을 생략합니다.']},
+  {t:'당일 추가 문의 (23:59 이전)', tag:['skip','재확인 생략'], msgs:[
+    ['c','그리고 거래내역도 볼 수 있을까요?'],
+    ['a','네, 바로 확인해 드릴게요. <i>(재확인 없이 응대)</i>']
+  ]},
+  {t:'다음 날 문의 (00:00 이후)', tag:['need','재확인'], msgs:[
+    ['a','안녕하세요, 아이샵케어입니다. 정확한 안내를 위해 사업자 번호와 대표자 성함 다시 한 번 남겨주시겠어요?']
+  ]},
+  {t:'고객 안내용: 매장 정보 확인 방법', list:[
+    '토스포스 또는 프론트 내 매장 정보 (상호·주소·사업자번호)',
+    '영수증 출력',
+    '매장 내 부착된 사업자등록증'
+  ]},
+  {t:'절차 불만 응대', wide:true, quote:'💬 네, 대표님. 기존보다 확인 과정이 늘어나 다소 번거로우실 텐데요. 다만, 가맹점의 안전한 정보를 위해 꼭 거쳐야 하는 과정이며, 모든 가맹점에 동일하게 적용되는 필수 확인 절차이오니 양해 부탁드립니다.'}
+];
+
+function renderScripts(){
+  var box = document.getElementById('script-body'); box.innerHTML = '';
+  box.appendChild(el('div','sec-label','CX 채팅 스크립트'));
+  var c = makeCard('chat-script','🗨️','채팅 스크립트 · 고객 정보 확인', CHAT_SCRIPTS.length + '개 상황별 예시');
+  c.body.classList.add('sc-body');
+  var grid = el('div','sc-grid');
+  CHAT_SCRIPTS.forEach(function(sc, i){
+    var card = el('div','sc' + (sc.wide ? ' wide' : ''));
+    var t = el('div','sc-t'); t.appendChild(el('span','sc-n',String(i+1))); t.appendChild(document.createTextNode(sc.t));
+    if(sc.tag) t.appendChild(el('span','sc-tag ' + sc.tag[0], sc.tag[1]));
+    card.appendChild(t);
+    if(sc.msgs){
+      var chat = el('div','chat');
+      sc.msgs.forEach(function(m){
+        var w = el('div','msg ' + m[0]);
+        w.appendChild(el('span','msg-w', m[0] === 'c' ? '고객' : '상담원'));
+        var bub = el('div','bub');
+        // <i>…</i> 만 회색 보조 문구로, 나머지는 텍스트
+        m[1].split(/(<i>.*?<\/i>)/).forEach(function(part){
+          var mm = part.match(/^<i>(.*)<\/i>$/);
+          if(mm) bub.appendChild(el('i',null,mm[1])); else if(part) bub.appendChild(document.createTextNode(part));
+        });
+        w.appendChild(bub); chat.appendChild(w);
+      });
+      card.appendChild(chat);
+    }
+    if(sc.list){ var ul = el('ul','sc-list'); sc.list.forEach(function(x){ ul.appendChild(el('li',null,x)); }); card.appendChild(ul); }
+    if(sc.quote) card.appendChild(el('div','sc-quote',sc.quote));
+    if(sc.note){ var nl = el('ul','sc-note'); sc.note.forEach(function(x){ nl.appendChild(el('li',null,x)); }); card.appendChild(nl); }
+    grid.appendChild(card);
+  });
+  c.body.appendChild(grid);
+  box.appendChild(c.card);
+}
+
+var STEPS_GUIDE_HTML = "<div class=\"intro\" id=\"chat-intro\">\n        <div class=\"intro-t\">CX 팀원 여러분!</div>\n        <p>본 가이드는 CX팀 신규 입사자의 원활한 직무 적응과 팀 내 일관된 응대 품질 유지를 위해 작성된 <b>[채팅 동석 교육 가이드]</b>입니다.</p>\n        <p>동석 과정은 단순히 기술적인 채널톡 사용법을 넘어, 아이샵케어가 고객과 소통하는 커뮤니케이션 방식과 팀 내 협업 약속을 익히는 핵심 단계입니다.</p>\n        <p>동석 담당자는 신규 입사자가 실무에 빠르게 적응할 수 있도록 본 가이드의 <b>STEP 1부터 STEP 23까지</b> 세부 항목을 누락 없이 가이드해 주시기 바랍니다. 신규 입사자의 빠른 성장과 팀 전체의 응대 효율 향상에 큰 도움이 됩니다. 적극적인 협조 부탁드려요. 감사합니다 :)</p>\n      </div>\n      <div class=\"howto\">\n        <div class=\"howto-box good\">\n          <div class=\"howto-t\">✅ 추천하는 방식</div>\n          <ul>\n            <li><b>처리 사유 함께 전달하기</b> — 위치·방법만이 아니라, 왜 이렇게 처리해야 하는지, 왜 이런 건 쓰면 안 되는지 이유를 함께 설명해 주세요.</li>\n            <li><b>팁 공유하기</b> — 실무에서 자주 생기는 특이 케이스 대응법이나 본인만의 노하우를 편하게 이야기해 주세요.</li>\n            <li><b>실시간 질의응답</b> — 신규 입사자가 부담 없이 질문할 수 있는 환경을 만들어 주세요.</li>\n          </ul>\n        </div>\n        <div class=\"howto-box bad\">\n          <div class=\"howto-t\">🚫 지양해야 할 방식</div>\n          <ul>\n            <li>\"원래 이렇게 해요\", \"그냥 기준이 그래요\" 같은 모호하거나 개인적인 기준에 맞춘 설명</li>\n            <li>핵심 표준 절차(정보 확인, 상담 태그 부착, 18시 전 대기열 처리, 내부대화 기재 등) 스킵</li>\n            <li>단순 관찰만 시키고 설명 없이 넘어가기</li>\n          </ul>\n        </div>\n      </div>";
+
+/* ───────── 저장소 (이 브라우저) ───────── */
+var NS = 'cxguide_';
+function load(k, d){ try{ var v = localStorage.getItem(NS+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function save(k, v){ try{ localStorage.setItem(NS+k, JSON.stringify(v)); }catch(e){} }
+var checks = load('checks', {});
+var memos  = load('memos', {});
+var cols   = load('cols', {});
+var curTab = load('tab', 'chat');
+
+function toast(msg, type){
+  var w = document.getElementById('toastWrap');
+  var t = document.createElement('div'); t.className = 'toast ' + (type||''); t.textContent = msg;
+  w.appendChild(t); setTimeout(function(){ t.remove(); }, 2200);
+}
+function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+// {#매크로} → 코드 표시, 나머지는 텍스트로 안전하게
+function richText(target, str){
+  str.split(/(\{[^}]+\})/).forEach(function(part){
+    if(/^\{[^}]+\}$/.test(part)) target.appendChild(el('span','mac',part.slice(1,-1)));
+    else if(part) target.appendChild(document.createTextNode(part));
+  });
+}
+function autoResize(t){ t.style.height='auto'; t.style.height=t.scrollHeight+'px'; }
+
+/* ───────── 접기 카드 ───────── */
+function makeCard(id, numText, title, sub){
+  var card = el('div','card'); card.id = id;
+  if(cols[id]) card.classList.add('col');
+  var ch = el('div','ch');
+  var chl = el('div','chl');
+  chl.appendChild(el('div','cnum',numText));
+  var tt = el('div'); tt.appendChild(el('div','ctit',title)); if(sub) tt.appendChild(el('div','csub',sub));
+  chl.appendChild(tt);
+  var right = el('div'); right.style.cssText='display:flex;align-items:center;gap:8px;flex-shrink:0';
+  var badge = el('span','cbadge'); badge.style.display='none';
+  right.appendChild(badge); right.appendChild(el('span','ctog','▾'));
+  ch.appendChild(chl); ch.appendChild(right);
+  ch.addEventListener('click', function(){
+    card.classList.toggle('col');
+    cols[id] = card.classList.contains('col'); save('cols', cols);
+  });
+  var cb = el('div','cb');
+  card.appendChild(ch); card.appendChild(cb);
+  return {card:card, body:cb, badge:badge};
+}
+
+/* ───────── 메모 ───────── */
+function buildMemo(id, onToggle){
+  var btn = el('button','memo-btn');
+  var form = el('div','memo-form');
+  var ta = el('textarea','memo-ta'); ta.placeholder = '이 항목에 대한 메모를 자유롭게 남겨보세요...';
+  ta.addEventListener('input', function(){ autoResize(ta); });
+  var acts = el('div','memo-actions');
+  var sv = el('button','memo-save','저장'), cc = el('button','memo-cancel','취소');
+  acts.appendChild(sv); acts.appendChild(cc); form.appendChild(ta); form.appendChild(acts);
+  var view = el('div','memo-view');
+  [form, view].forEach(function(x){ x.addEventListener('click', function(e){ e.stopPropagation(); }); });
+  function sync(){ onToggle(form.classList.contains('open') || view.classList.contains('open')); }
+
+  function render(){
+    var txt = memos[id] || '';
+    btn.textContent = txt ? '📌 메모 확인' : '메모';
+    btn.classList.toggle('has-memo', !!txt);
+    view.innerHTML = '';
+    if(txt){
+      var b = el('div','memo-bubble');
+      b.appendChild(el('span',null,'📌'));
+      b.appendChild(el('span','memo-bubble-text',txt));
+      var ed = el('button','memo-edit','수정'), dl = el('button','memo-edit','삭제'); dl.style.color = '#ef4444';
+      ed.addEventListener('click', function(){ view.classList.remove('open'); ta.value = memos[id]; form.classList.add('open'); sync(); setTimeout(function(){ ta.focus(); autoResize(ta); },0); });
+      dl.addEventListener('click', function(){
+        if(!confirm('메모를 삭제할까요?')) return;
+        delete memos[id]; save('memos', memos); render(); sync(); toast('메모가 삭제됐어요','ok');
+      });
+      b.appendChild(ed); b.appendChild(dl); view.appendChild(b);
+    } else view.classList.remove('open');
+  }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(memos[id]){ view.classList.toggle('open'); form.classList.remove('open'); }
+    else { var o = form.classList.toggle('open'); if(o){ ta.value=''; setTimeout(function(){ ta.focus(); autoResize(ta); },0); } }
+    sync();
+  });
+  sv.addEventListener('click', function(){
+    var v = ta.value.trim();
+    if(!v){ toast('메모 내용을 입력해주세요','err'); return; }
+    memos[id] = v; save('memos', memos); form.classList.remove('open'); render(); sync(); toast('메모가 저장됐어요','ok');
+  });
+  cc.addEventListener('click', function(){ form.classList.remove('open'); sync(); });
+  render();
+  return {btn:btn, form:form, view:view};
+}
+
+function notesList(notes){
+  var ul = el('ul','nlist');
+  notes.forEach(function(note){
+    var strong = note.charAt(0) === '!';
+    var li = el('li', strong ? 'strong' : null);
+    richText(li, strong ? note.slice(1) : note);
+    ul.appendChild(li);
+  });
+  return ul;
+}
+function td(cls, content){
+  var c = el('td', cls);
+  if(typeof content === 'string') richText(c, content); else if(content) c.appendChild(content);
+  return c;
+}
+
+/* ───────── 채팅 탭 렌더 ───────── */
+var stepGroups = []; // {title, ids, cnt, rowId, nav}
+function renderChat(){
+  /* 1) 운영 기준 표 */
+  var rb = document.getElementById('rules-body'); rb.innerHTML = '';
+  rb.appendChild(el('div','sec-label','CX 채팅 운영 기준'));
+  var total = 0; CHAT_RULES.forEach(function(g){ total += g.items.length; });
+  var rc = makeCard('chat-rules', '📋', '채팅 운영 기준', CHAT_RULES.length + '개 구분 · ' + total + '개 항목');
+  rc.body.classList.add('tb-body');
+  var wrap = el('div','tbl-wrap'), t = el('table','gt rules');
+  t.innerHTML = '<colgroup><col class="c1"><col class="c2"><col class="c3"><col></colgroup><thead><tr><th>구분</th><th>운영 세부 항목</th><th>운영 규칙</th><th>유의사항</th></tr></thead>';
+  var tb = el('tbody');
+  CHAT_RULES.forEach(function(g, gi){
+    g.items.forEach(function(it, ii){
+      var tr = el('tr');
+      if(ii === 0){ var c = td('cat', g.ico + ' ' + g.g); c.rowSpan = g.items.length; c.id = 'rule-g' + gi; tr.appendChild(c); }
+      tr.appendChild(td('strong-t', it[0]));
+      tr.appendChild(td(null, it[1]));
+      tr.appendChild(td(null, it[2].length ? notesList(it[2]) : null));
+      tb.appendChild(tr);
+    });
+  });
+  t.appendChild(tb); wrap.appendChild(t); rc.body.appendChild(wrap);
+  rb.appendChild(rc.card);
+
+  /* 2) STEP 체크리스트 표 */
+  var sb = document.getElementById('steps-body'); sb.innerHTML = '';
+  stepGroups = [];
+  sb.appendChild(el('div','sec-label','CX 채팅 실무 단계별(STEP) 체크리스트'));
+  var sc = makeCard('chat-steps', '✅', 'STEP 체크리스트', '동석 안내 · STEP 1 ~ 23 · 줄을 누르면 체크, 묶음 제목을 누르면 접혀요');
+  sc.body.classList.add('tb-body');
+  stepsBadge = sc.badge;
+  var guide = el('div','steps-guide'); guide.innerHTML = STEPS_GUIDE_HTML; sc.body.appendChild(guide);
+  var w2 = el('div','tbl-wrap'), t2 = el('table','gt steps');
+  t2.innerHTML = '<colgroup><col class="k1"><col class="k2"><col class="k3"><col><col><col><col class="k7"></colgroup><thead><tr><th></th><th>단계</th><th>체크 항목</th><th>실무 세부 가이드 및 포인트</th><th class="h-tr">👩‍🏫 동석 담당자 역할</th><th class="h-nw">🙋 신규 입사자 역할</th><th>메모</th></tr></thead>';
+  var b2 = el('tbody'); var n = 0;
+  CHAT_STEPS.forEach(function(g, gi){
+    var gkey = 'step-g' + gi;
+    var gr = el('tr','grow' + (cols[gkey] ? ' gcol' : '')); var gtd = el('td'); gtd.colSpan = 7; gtd.id = gkey;
+    var cnt = el('span','gcnt'); gtd.appendChild(cnt);
+    gtd.appendChild(el('span','gtog','▾'));
+    gtd.appendChild(document.createTextNode((gi+1) + '. ' + g.g));
+    gr.appendChild(gtd); b2.appendChild(gr);
+    var grows = [];
+    gr.addEventListener('click', function(){
+      var c = !gr.classList.contains('gcol');
+      gr.classList.toggle('gcol', c);
+      grows.forEach(function(r){ r.classList.toggle('ghide', c); });
+      if(c) cols[gkey] = true; else delete cols[gkey];
+      save('cols', cols);
+    });
+    var ids = [];
+    g.items.forEach(function(it){
+      n++; var id = 'chat-step-' + n; ids.push(id);
+      var tr = el('tr','srow' + (checks[id] ? ' ck' : ''));
+      var c0 = el('td'); c0.appendChild(el('div','tcb')); tr.appendChild(c0);
+      var c1 = el('td'); c1.appendChild(el('span','stepno','STEP ' + n)); tr.appendChild(c1);
+      tr.appendChild(td('strong-t', it[0]));
+      var cp = td(null, it[1]); cp.style.whiteSpace = 'pre-line'; tr.appendChild(cp);
+      var ct = td('c-tr', it[2]); ct.style.whiteSpace = 'pre-line'; tr.appendChild(ct);
+      tr.appendChild(td('c-nw', it[3]));
+      var mrow = el('tr','mrow'); var mtd = el('td'); mtd.colSpan = 7; mrow.appendChild(mtd);
+      var memo = buildMemo(id, function(open){ mrow.classList.toggle('show', open); });
+      var c6 = el('td'); c6.appendChild(memo.btn); tr.appendChild(c6);
+      mtd.appendChild(memo.form); mtd.appendChild(memo.view);
+      tr.addEventListener('click', function(e){
+        if(e.target.closest('button')) return;
+        if(checks[id]) delete checks[id]; else checks[id] = true;
+        save('checks', checks);
+        tr.classList.toggle('ck', !!checks[id]);
+        updProg();
+      });
+      if(cols[gkey]){ tr.classList.add('ghide'); mrow.classList.add('ghide'); }
+      grows.push(tr, mrow);
+      b2.appendChild(tr); b2.appendChild(mrow);
+    });
+    stepGroups.push({title:g.g, ids:ids, cnt:cnt, rowId:'step-g' + gi});
+  });
+  t2.appendChild(b2); w2.appendChild(t2); sc.body.appendChild(w2);
+  sb.appendChild(sc.card);
+  updProg();
+}
+var stepsBadge = null;
+
+/* ───────── 진행률 ───────── */
+function updProg(){
+  var total = 0, done = 0;
+  stepGroups.forEach(function(g){
+    var d = g.ids.filter(function(id){ return checks[id]; }).length;
+    total += g.ids.length; done += d;
+    var full = d === g.ids.length;
+    g.cnt.textContent = d + '/' + g.ids.length; g.cnt.classList.toggle('done', full);
+  });
+  var cc = document.getElementById('chatCnt'); if(cc) cc.textContent = done + '/' + total + ' 완료';
+  if(stepsBadge){ stepsBadge.style.display = 'inline-block'; stepsBadge.textContent = done + '/' + total; stepsBadge.classList.toggle('done', total && done === total); }
+  if(curTab !== 'chat'){ total = 0; done = 0; }
+  document.getElementById('pf').style.width = total ? Math.round(done/total*100) + '%' : '0%';
+  document.getElementById('ptxt').textContent = done + '/' + total;
+}
+
+/* ───────── 탭 ───────── */
+function setTab(t){
+  curTab = t; save('tab', t);
+  document.querySelectorAll('.sb-tab').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === t); });
+  document.querySelectorAll('.pane').forEach(function(p){ p.classList.toggle('on', p.id === 'pane-' + t); });
+  document.getElementById('bc').textContent = t === 'chat' ? '채팅 동/역동석' : '콜 동/역동석';
+  updProg();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('.sb-tab').forEach(function(b){ b.addEventListener('click', function(){ setTab(b.dataset.tab); }); });
+
+document.getElementById('resetBtn').addEventListener('click', function(){
+  var label = curTab === 'chat' ? '채팅' : '콜';
+  if(!confirm(label + ' 탭의 체크와 메모를 모두 지울까요?')) return;
+  Object.keys(checks).forEach(function(k){ if(k.indexOf(curTab + '-') === 0) delete checks[k]; });
+  Object.keys(memos).forEach(function(k){ if(k.indexOf(curTab + '-') === 0) delete memos[k]; });
+  save('checks', checks); save('memos', memos);
+  renderChat(); setTab(curTab);
+  toast(label + ' 탭이 초기화됐어요','ok');
+});
+
+
+/* 사이드바 접기 */
+(function(){
+  var btn = document.getElementById('sbToggle');
+  function apply(c){
+    document.body.classList.toggle('sb-col', c);
+    btn.textContent = c ? '»' : '«';
+    btn.title = c ? '사이드바 펼치기' : '사이드바 접기';
+    btn.setAttribute('aria-label', btn.title);
+  }
+  apply(!!load('sbcol', false));
+  btn.addEventListener('click', function(){
+    var c = !document.body.classList.contains('sb-col');
+    apply(c); save('sbcol', c);
+  });
+})();
+
+renderScripts();
+renderChat();
+setTab(curTab === 'call' ? 'call' : 'chat');
+</script>
+</body>
+</html>
