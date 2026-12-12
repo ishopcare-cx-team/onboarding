@@ -134,20 +134,6 @@ body.sb-col .sb-tab.on{padding:9px 0}
 .role-l{display:block;font-size:10.5px;font-weight:700;margin-bottom:2px}
 .role.tr{background:#f5f3ff;color:#4c1d95}.role.tr .role-l{color:#6d28d9}
 .role.nw{background:#fff7ed;color:#7c2d12}.role.nw .role-l{color:#c2410c}
-.memo-btn{flex-shrink:0;padding:2px 8px;border-radius:6px;border:1px solid var(--bor);background:#fff;cursor:pointer;font-size:10.5px;font-weight:500;color:var(--t3);margin-top:2px;white-space:nowrap;font-family:inherit}
-.memo-btn:hover{border-color:var(--brand);color:var(--brand-d)}
-.memo-btn.has-memo{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8;animation:memoPulse 1.8s ease-in-out infinite}
-@keyframes memoPulse{0%,100%{box-shadow:0 0 0 0 rgba(59,130,246,.35)}50%{box-shadow:0 0 0 4px rgba(59,130,246,0)}}
-.memo-form,.memo-view{display:none;margin:8px 0 0 28px}
-.memo-form.open,.memo-view.open{display:block}
-.memo-ta{width:100%;border:1px solid var(--bor);border-radius:8px;padding:8px 10px;font-size:12.5px;font-family:inherit;resize:none;outline:none;background:var(--sur2);min-height:56px;overflow:hidden;line-height:1.6;color:var(--t1)}
-.memo-ta:focus{border-color:var(--brand);background:#fff}
-.memo-actions{display:flex;gap:6px;margin-top:5px}
-.memo-save{padding:4px 12px;background:var(--brand);color:#fff;border:none;border-radius:6px;font-size:11.5px;font-weight:500;cursor:pointer;font-family:inherit}
-.memo-cancel{padding:4px 12px;background:var(--sur2);border:1px solid var(--bor);border-radius:6px;font-size:11.5px;cursor:pointer;color:var(--t2);font-family:inherit}
-.memo-bubble{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:8px 10px;font-size:12.5px;color:#1e3a8a;display:flex;align-items:flex-start;gap:6px}
-.memo-bubble-text{flex:1;line-height:1.6;white-space:pre-wrap;word-break:break-word}
-.memo-edit{flex-shrink:0;font-size:10.5px;color:var(--brand-d);background:none;border:none;cursor:pointer;padding:0 2px;font-family:inherit}
 
 /* 운영 기준 */
 .rule{padding:12px 6px;border-bottom:1px solid #f1f4f8}
@@ -170,14 +156,17 @@ table.gt td.strong-t{color:var(--t1);font-weight:600}
 table.gt td.cat{background:#f8fbfe;color:var(--brand-d);font-weight:700;border-right:1px solid #eef2f6;white-space:nowrap}
 table.rules{min-width:760px}
 table.rules col.c1{width:96px}table.rules col.c2{width:150px}table.rules col.c3{width:32%}
-.nlist{list-style:none;display:flex;flex-direction:column;gap:3px}
-.nlist li{padding-left:10px;position:relative}
-.nlist li::before{content:'·';position:absolute;left:0;color:var(--t3)}
-.nlist li.strong{color:var(--bad);font-weight:600}
-.nlist li.strong::before{content:'!';font-weight:800}
-table.steps{min-width:860px}
+.nlist{list-style:none;display:flex;flex-direction:column;gap:6px}
+.nlist li{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.6;color:#374151}
+.nlist li:not(.strong):not(.say)::before{content:'';width:4px;height:4px;border-radius:50%;background:#9ca3af;flex-shrink:0;margin:9px 3px 0 4px}
+.nlist .nt-tx{flex:1;min-width:0}
+.nlist li.strong{background:#fef2f2;border-radius:7px;padding:5px 9px 5px 6px;color:#991b1b}
+.nt-tag{flex-shrink:0;font-size:10.5px;font-weight:700;color:#fff;background:#dc2626;border-radius:5px;padding:1px 6px;margin-top:2px}
+.nlist li.say{background:#f1f6fc;border-left:3px solid var(--brand-b);border-radius:0 7px 7px 0;padding:5px 9px;color:#1e3a5f}
+.nt-ico{flex-shrink:0;font-size:12px}
+table.steps{min-width:760px}
 table.steps col.k1{width:38px}table.steps col.k2{width:62px}table.steps col.k3{width:150px}table.steps col.k7{width:74px}
-table.steps tr.srow{cursor:pointer}
+table.steps tr.srow{cursor:default}
 table.steps tr.srow:hover td{background:#fafcfe}
 table.steps tr.srow.ck td{color:var(--t3)}
 table.steps tr.srow.ck td.strong-t{text-decoration:line-through;color:var(--t3)}
@@ -193,12 +182,7 @@ table.steps tr.grow td{background:var(--brand-l);color:var(--brand-d);font-weigh
 .steps tr.ghide{display:none}
 .gcnt{float:right;font-weight:600;font-size:11px;background:#fff;border-radius:99px;padding:1px 8px;color:var(--t3)}
 .gcnt.done{color:var(--ok);background:var(--ok-b)}
-table.steps tr.mrow td{padding:0 10px;border-bottom:none}
-table.steps tr.mrow.show td{padding:2px 10px 10px;border-bottom:1px solid #eef2f6}
-table.steps tr.mrow .memo-form,table.steps tr.mrow .memo-view{margin:0 0 0 100px;max-width:640px}
 .stepno{font-size:10.5px;font-weight:700;color:var(--brand-d);background:var(--brand-l);border-radius:5px;padding:1px 6px;white-space:nowrap}
-table.steps .memo-btn{margin-top:0}
-table.steps .memo-btn.has-memo{white-space:normal;line-height:1.3}
 
 /* 채팅 스크립트 */
 .card .cb.sc-body{padding:14px}
@@ -229,6 +213,85 @@ table.steps .memo-btn.has-memo{white-space:normal;line-height:1.3}
 .steps-guide{padding:14px 14px 4px;border-bottom:1px solid #eef2f6}
 .steps-guide .howto{margin-bottom:12px}
 .steps-guide .intro{margin-bottom:10px}
+table.gt td.deny{color:var(--bad);font-weight:700}
+/* 콜 스크립트 */
+.cs-ov{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.cs-ov-i{background:var(--brand-xl);border:1px solid #dbe8f5;border-radius:10px;padding:9px 11px}
+.cs-ov-k{font-size:11px;font-weight:700;color:var(--brand-d);margin-bottom:2px}
+.cs-ov-v{font-size:12.5px;color:var(--t2);line-height:1.55}
+.cs-princ{background:#f8fafc;border:1px solid var(--bor);border-radius:12px;padding:11px 14px;margin-bottom:14px}
+.cs-princ-t{font-size:12.5px;font-weight:700;margin-bottom:5px}
+.cs-princ-l{list-style:none;display:flex;flex-direction:column;gap:4px}
+.cs-princ-l li{font-size:12.5px;color:var(--t2);line-height:1.6;padding-left:10px;position:relative}
+.cs-princ-l li::before{content:'·';position:absolute;left:0}
+.cs-princ-l b{color:var(--t1)}
+.cs-seg{display:grid;grid-template-columns:1fr 1fr;background:#eef2f6;border-radius:12px;padding:4px;margin-bottom:14px}
+.cs-seg-b{border:none;background:transparent;padding:9px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--t2);cursor:pointer;font-family:inherit}
+.cs-seg-b.on{background:#fff;color:#1e3a5f;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cs-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.cs-main,.cs-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cs-panel{background:#fff;border:1px solid var(--bor);border-radius:12px;padding:14px 16px}
+.cs-panel.warmp{background:#fffbeb;border-color:#fde68a}
+.cs-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cs-pt{font-size:15px;font-weight:700;color:#1e3a5f}
+.cs-panel.warmp .cs-pt{color:#92400e}
+.cs-ptag{font-size:11px;font-weight:600;border-radius:99px;padding:2px 9px;background:#eef2f6;color:var(--t2);white-space:nowrap}
+.cs-ptag.ok{background:var(--ok-b);color:#047857}.cs-ptag.warn{background:#fef3c7;color:#92400e}.cs-ptag.dark{background:#e5e7eb;color:#374151}
+.cs-lbl{font-size:12px;font-weight:600;color:var(--t3);margin-bottom:6px}
+.cs-dlg{background:#f6f8fa;border-radius:9px;padding:9px 12px;display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.cs-dlg.white{background:#fff}
+.cs-dlg-top{margin-bottom:12px}
+.cs-line{font-size:12.5px;line-height:1.65;color:var(--t1)}
+.cs-who{font-weight:700;margin-right:2px}
+.cs-who.a{color:#2563eb}.cs-who.c{color:var(--t2)}
+.cs-sec{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 9px}
+.cs-badge{font-size:12px;font-weight:700;color:#fff;border-radius:99px;padding:3px 11px}
+.cs-badge.ok{background:#15803d}.cs-badge.bad{background:#b91c1c}
+.cs-sec-d{font-size:12px;color:var(--t2)}
+.cs-br{border-left:3px solid;padding:2px 0 2px 12px;margin:0 0 12px 4px}
+.cs-br.ok{border-color:#15803d}.cs-br.warn{border-color:#a16207}.cs-br.bad{border-color:#b91c1c}.cs-br.dark{border-color:#374151}
+.cs-br-t{font-size:13px;font-weight:700;margin-bottom:6px}
+.cs-br.ok .cs-br-t{color:#15803d}.cs-br.warn .cs-br-t{color:#a16207}.cs-br.bad .cs-br-t{color:#b91c1c}.cs-br.dark .cs-br-t{color:#374151}
+.cs-br .cs-dlg{margin-bottom:6px}
+.cs-res{font-size:12.5px;font-weight:700;margin-top:2px}
+.cs-res.ok{color:#15803d}.cs-res.warn{color:#a16207}.cs-res.bad{color:#b91c1c}.cs-res.dark{color:#374151}.cs-res.blue{color:#2563eb}
+.cs-panel > .cs-res{margin:-2px 0 4px}
+.cs-switch{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;margin-top:4px}
+.cs-switch-t{font-size:12.5px;color:#1e3a5f;line-height:1.6;margin-bottom:8px}
+.cs-switch .cs-dlg{margin-bottom:6px}
+.cs-chips{display:flex;flex-direction:column;gap:8px}
+.cs-chip-row{display:flex;align-items:center;gap:9px}
+.cs-chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap;flex-shrink:0}
+.cs-chip.sm{font-size:10.5px;padding:1px 8px}
+.cs-chip.ok{background:#15803d;color:#fff}.cs-chip.navy{background:#1e3a5f;color:#fff}.cs-chip.gray{background:#eef2f6;color:#374151}
+.cs-chip.badl{background:#fee2e2;color:#b91c1c}.cs-chip.dark{background:#374151;color:#fff}.cs-chip.warn{background:#a16207;color:#fff}
+.cs-chip-d{font-size:12.5px;color:var(--t2);line-height:1.55}
+.cs-obk{display:flex;flex-direction:column;gap:10px}
+.cs-obk-i .cs-chip{margin-bottom:3px}
+.cs-types{display:flex;flex-direction:column;gap:9px}
+.cs-type-h{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:2px}
+.cs-type-n{font-size:12.5px;font-weight:700}
+.cs-ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.cs-ul li{font-size:12.5px;color:var(--t2);padding-left:10px;position:relative;line-height:1.55}
+.cs-ul li::before{content:'·';position:absolute;left:0}
+.cs-quote{background:#fff;border-radius:9px;padding:10px 12px;font-size:12.5px;line-height:1.75;color:var(--t1)}
+.cs-tip{font-size:12px;color:#78350f;line-height:1.65;margin-top:8px;white-space:pre-line}
+@media (max-width:1100px){.cs-grid{grid-template-columns:1fr}.cs-ov{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.cs-ov{grid-template-columns:1fr}.cs-panel{padding:12px}}
+
+/* 민원 경고 */
+.wn-lead{font-size:13px;color:var(--t2);margin-bottom:10px}
+.wn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.wn-step{border:1px solid var(--bor);border-radius:12px;padding:12px 14px;background:#fff;border-top:3px solid}
+.wn-step.s1{border-top-color:#f59e0b}.wn-step.s2{border-top-color:#f97316}.wn-step.s3{border-top-color:#dc2626}
+.wn-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.wn-n{font-size:16px;font-weight:800}
+.wn-step.s1 .wn-n{color:#d97706}.wn-step.s2 .wn-n{color:#ea580c}.wn-step.s3 .wn-n{color:#dc2626}
+.wn-t{font-size:13.5px;font-weight:700}
+.wn-mac{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;background:#eef2ff;color:#3730a3;border-radius:4px;padding:1px 5px}
+.wn-body{font-size:12.5px;line-height:1.75;color:var(--t1);white-space:pre-line;background:#f6f8fa;border-radius:9px;padding:9px 11px}
+@media (max-width:900px){.wn-grid{grid-template-columns:1fr}}
+
 .empty{text-align:center;padding:56px 20px;color:var(--t3);background:var(--sur);border:1px dashed #cbd5e1;border-radius:var(--rl)}
 .empty-ico{font-size:32px;margin-bottom:10px}
 .empty-t{font-size:14px;font-weight:600;margin-bottom:4px;color:var(--t2)}
@@ -248,7 +311,7 @@ table.steps .memo-btn.has-memo{white-space:normal;line-height:1.3}
 }
 @media (max-width:620px){
   .howto,.roles{grid-template-columns:1fr}
-  .roles,.memo-form,.memo-view{margin-left:0}
+  .roles{margin-left:0}
       }
 </style>
 </head>
@@ -264,28 +327,19 @@ table.steps .memo-btn.has-memo{white-space:normal;line-height:1.3}
     </div>
     <div class="sb-welcome">
       <div class="sb-wt">🤝 채팅·콜<br>동/역동석 가이드</div>
-      <div class="sb-wd">온보딩을 마친 신규 입사자와 동석 담당자가 함께 보는 실전 가이드예요. 항목을 하나씩 체크하며 진행해 주세요 😊</div>
+      <div class="sb-wd">온보딩을 마친 신규 입사자와 동석 담당자가 함께 보는 실전 가이드예요. 필요한 항목을 펼쳐 보며 진행해 주세요 😊</div>
     </div>
   </div>
   <div class="sb-sec">
     <div class="sb-slbl">동/역동석 구분</div>
-    <button class="sb-tab on" data-tab="chat" title="채팅 동/역동석"><span class="sb-tab-ico">💬</span><span class="sb-tab-txt"><span class="sb-tab-t">채팅 동/역동석</span><span class="sb-tab-s" id="chatCnt">0/23 완료</span></span></button>
-    <button class="sb-tab" data-tab="call" title="콜 동/역동석"><span class="sb-tab-ico">📞</span><span class="sb-tab-txt"><span class="sb-tab-t">콜 동/역동석</span><span class="sb-tab-s">준비 중</span></span></button>
-  </div>
-  <div class="sb-sec sb-manage">
-    <div class="sb-slbl">체크 관리</div>
-    <button class="sb-reset" id="resetBtn">현재 탭 체크·메모 초기화</button>
-    <div class="sb-note">체크와 메모는 이 브라우저에만 저장돼요. 다음 입사자가 같은 PC를 쓰면 초기화 후 시작해 주세요.</div>
+    <button class="sb-tab on" data-tab="chat" title="채팅 동/역동석"><span class="sb-tab-ico">💬</span><span class="sb-tab-txt"><span class="sb-tab-t">채팅 동/역동석</span><span class="sb-tab-s">운영 기준 · 스크립트 · STEP</span></span></button>
+    <button class="sb-tab" data-tab="call" title="콜 동/역동석"><span class="sb-tab-ico">📞</span><span class="sb-tab-txt"><span class="sb-tab-t">콜 동/역동석</span><span class="sb-tab-s">운영 기준 · 스크립트 · STEP</span></span></button>
   </div>
 </aside>
 
 <div class="main">
   <div class="topbar">
     <div class="bc" id="bc">채팅 동/역동석</div>
-    <div class="pw">
-      <div class="pt"><div class="pf" id="pf"></div></div>
-      <span class="ptxt" id="ptxt">0/0</span>
-    </div>
   </div>
   <div class="content">
     <!-- 채팅 -->
@@ -297,11 +351,10 @@ table.steps .memo-btn.has-memo{white-space:normal;line-height:1.3}
 
     <!-- 콜 -->
     <div class="pane" id="pane-call">
-      <div class="empty">
-        <div class="empty-ico">📞</div>
-        <div class="empty-t">콜 동/역동석 가이드 준비 중</div>
-        <div>체크리스트와 운영 기준이 정리되면 이곳에 추가돼요.</div>
-      </div>
+      <div id="call-rules-body"></div>
+      <div id="call-script-body"></div>
+      <div id="call-steps-body"></div>
+      <div id="call-warn-body"></div>
     </div>
   </div>
 </div>
@@ -456,15 +509,275 @@ function renderScripts(){
   box.appendChild(c.card);
 }
 
+var CALL_STEPS_GUIDE_HTML = "<div class=\"intro\" id=\"call-intro\">\n  <div class=\"intro-t\">CX 팀원 여러분!</div>\n  <p>본 체크리스트는 CX팀 신규 입사자의 전화 응대 실무 적응과 일관된 커뮤니케이션 품질 유지를 위해 제작된 <b>[콜 동석 교육 표준 체크리스트]</b>입니다.</p>\n  <p>전화 상담은 고객과 실시간으로 대화가 이루어지는 만큼, 아이샵케어의 전문적이고 친절한 톤앤매너를 전달하고 정확한 상담 이력을 남기는 것이 무엇보다 중요합니다.</p>\n  <p>동석 담당자는 콜 시스템 조작부터 첫 인사, 정보 확인, 상담 유형별 대처법 및 콜 이력 작성 수칙까지 <b>STEP 1부터 STEP 14까지</b>의 절차를 세심하게 시연하고 안내해 주시기 바랍니다. 감사합니다! :)</p>\n</div>\n<div class=\"howto\">\n  <div class=\"howto-box good\">\n    <div class=\"howto-t\">✅ 추천하는 방식</div>\n    <ul>\n      <li><b>처리 사유 함께 전달하기</b> — 위치·방법만이 아니라, 왜 이렇게 처리해야 하는지, 왜 이런 건 쓰면 안 되는지 이유를 함께 설명해 주세요.</li>\n      <li><b>팁 공유하기</b> — 실무에서 자주 생기는 특이 케이스 대응법이나 본인만의 노하우를 편하게 이야기해 주세요.</li>\n      <li><b>실시간 질의응답</b> — 신규 입사자가 부담 없이 질문할 수 있는 환경을 만들어 주세요.</li>\n    </ul>\n  </div>\n  <div class=\"howto-box bad\">\n    <div class=\"howto-t\">🚫 지양해야 할 방식</div>\n    <ul>\n      <li>\"전화는 하다 보면 늘어요\" 같은 모호한 기준이나 개인 취향에 맞춘 가이드</li>\n      <li>기본 인사말 및 본인 재확인 절차를 생략하고 넘어가기</li>\n      <li>상담 기록(노트) 작성을 소홀히 하거나 누락한 채 다음 콜 받기</li>\n    </ul>\n  </div>\n</div>";
 var STEPS_GUIDE_HTML = "<div class=\"intro\" id=\"chat-intro\">\n        <div class=\"intro-t\">CX 팀원 여러분!</div>\n        <p>본 가이드는 CX팀 신규 입사자의 원활한 직무 적응과 팀 내 일관된 응대 품질 유지를 위해 작성된 <b>[채팅 동석 교육 가이드]</b>입니다.</p>\n        <p>동석 과정은 단순히 기술적인 채널톡 사용법을 넘어, 아이샵케어가 고객과 소통하는 커뮤니케이션 방식과 팀 내 협업 약속을 익히는 핵심 단계입니다.</p>\n        <p>동석 담당자는 신규 입사자가 실무에 빠르게 적응할 수 있도록 본 가이드의 <b>STEP 1부터 STEP 23까지</b> 세부 항목을 누락 없이 가이드해 주시기 바랍니다. 신규 입사자의 빠른 성장과 팀 전체의 응대 효율 향상에 큰 도움이 됩니다. 적극적인 협조 부탁드려요. 감사합니다 :)</p>\n      </div>\n      <div class=\"howto\">\n        <div class=\"howto-box good\">\n          <div class=\"howto-t\">✅ 추천하는 방식</div>\n          <ul>\n            <li><b>처리 사유 함께 전달하기</b> — 위치·방법만이 아니라, 왜 이렇게 처리해야 하는지, 왜 이런 건 쓰면 안 되는지 이유를 함께 설명해 주세요.</li>\n            <li><b>팁 공유하기</b> — 실무에서 자주 생기는 특이 케이스 대응법이나 본인만의 노하우를 편하게 이야기해 주세요.</li>\n            <li><b>실시간 질의응답</b> — 신규 입사자가 부담 없이 질문할 수 있는 환경을 만들어 주세요.</li>\n          </ul>\n        </div>\n        <div class=\"howto-box bad\">\n          <div class=\"howto-t\">🚫 지양해야 할 방식</div>\n          <ul>\n            <li>\"원래 이렇게 해요\", \"그냥 기준이 그래요\" 같은 모호하거나 개인적인 기준에 맞춘 설명</li>\n            <li>핵심 표준 절차(정보 확인, 상담 태그 부착, 18시 전 대기열 처리, 내부대화 기재 등) 스킵</li>\n            <li>단순 관찰만 시키고 설명 없이 넘어가기</li>\n          </ul>\n        </div>\n      </div>";
+
+/* ───────── 콜 데이터 ───────── */
+var CALL_RULES = [
+  {g:'상태 설정', ico:'🟢', items:[
+    ['식사','점심, 저녁 식사 시 사용',['누른 시간으로부터 60분이 식사 시간입니다.','!정해진 식사 시간 외 사용 금지']],
+    ['휴식','화장실, 흡연, 리프레시 등 10분 이내 자리를 비울 때 사용',['!동시에 2명 이상 휴식하지 않도록 해주세요.','10분 초과되지 않도록 해주세요.']],
+    ['교육','실제로 지정된 교육 일정이 있을 때만 선택 사용',['(신규 입사자의 경우) 타 팀 업무탐방 또는 직무 교육 등에 사용됩니다.']],
+    ['다른 업무 중','OB 담당자 / 채팅 담당자 / OP(오퍼레이션) 담당자만 사용',['!위 담당자 외에는 사용 금지']],
+    ['작업중','!사용 금지',[]],
+    ['자리비움','!사용 금지',[]]
+  ]},
+  {g:'응대 수칙', ico:'💬', items:[
+    ['고객 정보 확인 — 단순 문의','사용법, 기능 안내, 일반 정책 문의',['정보 확인 없이 바로 안내']],
+    ['고객 정보 확인 — 정보 확인 필요 문의','계약, 제신고, 거래내역, 기기추가, 주문취소 등 문의 시 사업자번호 + 대표자 성함 확인',['"네, 해당 내용은 가맹점 확인 후 안내가 가능합니다. 본인 확인을 위해 사업자 번호와 대표자 성함 말씀 부탁드립니다."','대표자 성함을 모르면 매장 상세주소(동·호수 포함)로 확인','!상호명·대표자 성함·주소 등 가맹점 정보를 상담원이 먼저 말하지 않기 (선언급 금지)']],
+    ['통화 중 대기','문의 내용 확인 및 시스템 조회 필요 시 대기 멘트 안내 후 진행 (최대 1분 이내)',['"대표님, 확인 후 안내 도와드리겠습니다. 잠시만 기다려주세요."','!1분 이내 확인 불가 시 장기 대기 방지를 위해 종료 후 OB로 진행']],
+    ['콜 수','근속 기간별 콜 수 기준',['3개월 미만 : ~ 45콜','3~6개월 : 60 ~ 70콜','6개월 이상 : 75콜 ~']],
+    ['ACW','후처리 시간 관리',['후처리 시간 평균 2~3분 이내 유지 필요']]
+  ]},
+  {g:'상담 처리', ico:'🗂️', items:[
+    ['상담 유형 선택','상담 종료 시 문의 유형별(제신고, 설치, 명의변경 등) 선택',['통계 및 추후 이력 확인용 필수 부여']],
+    ['상담 완료 및 이력 관리','통화 종료 후 상담 내용 작성 및 유형 선택 후 즉시 [대기] 전환',['!상담 이력은 미루지 말고, 누락되지 않도록 즉시 작성해주세요.','후처리 상태로 방치하지 않고 즉시 [대기] 상태로 전환하여 다음 콜 준비해주세요.']]
+  ]},
+  {g:'퇴근 · 휴가', ico:'🌇', items:[
+    ['퇴근 후 상태','퇴근 시 [로그아웃]',['콜라비 [로그아웃] 처리']],
+    ['팔로업 건 공유','다음날 대휴 또는 연차 시 #CX_업무협업 채널 공유',['!연차 시 익일 OB가 필요한 곳은 #CX_업무협업 채널에 공유하여 팔로업 요청해주세요.']]
+  ]},
+  {g:'야간 이관', ico:'🌙', items:[
+    ['야간 담당자 이관','특이 케이스 문의 건을 18시 이후 야간 담당자에게 이관해야 할 때',['!야간 담당자 상황을 고려하여, #CX_업무협업 채널에 공유해주세요.']],
+    ['18시 이후 고객 답변','18시 이후 이전 고객이 재인입된 건',['야간에 재인입될 수 있으니, 야간 담당자가 이어서 안내할 수 있도록 상담 내용에 상세하게 기재해주세요.']]
+  ]}
+];
+
+// 대화: ['a'|'c', 텍스트]  (a=상담원, c=고객)
+var CALL_IB = {
+  intro:[['a','안녕하세요, 아이샵케어입니다.'],['c','[문의 내용]']],
+  A:{badge:'A · 단순 문의', desc:'사용법·기능·일반 정책 → 정보 확인 없이 바로 안내', lines:[['c','토스포스 예약 기능 알려주세요.'],['a','네, 토스포스 예약 기능 알려드릴게요.']], result:'→ 바로 안내'},
+  B:{badge:'B · 정보 확인 필요 문의', desc:'계약·제신고·거래내역·기기추가·주문취소 등 → 사업자번호 + 대표자 성함 확인', lines:[['c','저희 계약조건을 알고 싶어요.'],['a','네, 해당 내용은 가맹점 확인 후 안내가 가능합니다. 본인 확인을 위해 사업자 번호와 대표자 성함 말씀 부탁드립니다.']]},
+  branches:[
+    {k:'ok', t:'1 · 사업자번호 + 대표자 성함 확인됨', lines:[['c','000-00-00000, 김아샵입니다.'],['a','확인 감사합니다. 현재 계약 조건은~']], r:'→ 대표자·담당자 구분 없이 바로 진행'},
+    {k:'warn', t:'2 · 사업자번호만 앎 (대표자 성함 모름)', lines:[['c','사업자번호는 000-00-00000인데, 대표자 성함은 모르겠어요.'],['a','그럼 매장 주소를 동·호수 등 상세주소까지 말씀 부탁드립니다.'],['c','○○시 ○○구 ○○○, 2층입니다.'],['a','확인 감사합니다. 현재 계약 조건은~']], r:'→ 상세주소 일치 시 안내 / 불일치 시 안내 불가'},
+    {k:'bad', t:'3 · 사업자번호 모름', lines:[['c','잘 모르겠어요.'],['a','사업자번호는 토스포스나 프론트의 매장 정보, 영수증, 매장에 부착된 사업자등록증에서 확인하실 수 있어요. 확인 가능하실까요?'],['c','지금은 확인이 어려워요.'],['a','현재 확인된 정보만으로는 가맹점 확인이 어려워 요청하신 정보 안내가 어렵습니다. 대표님 또는 해당 정보를 확인할 수 있는 담당자분을 통해 다시 문의 부탁드립니다.']], r:'→ 찾으면 1·2번으로, 못 찾으면 안내 불가'},
+    {k:'dark', t:'4 · 조회 안 됨 (서류 미제출 미가맹점)', lines:[['a','확인해 보니 아직 가맹점 등록 전으로 조회되어서요. 주문자 성함과 주문 시 남기신 연락처 말씀 부탁드립니다.'],['c','김아샵이고, [연락처]입니다.'],['a','확인 감사합니다. 문의하신 내용 안내 도와드릴게요.']], r:'→ 주문자 정보 일치 시 대응 (3번과 달리 시스템에 가맹점 정보가 없는 경우)'}
+  ],
+  switchBox:{t:'A → B 전환', d:'단순 문의로 시작했다가 정보 확인 필요 문의로 넘어가면, 그 시점에 사업자번호와 대표자 성함을 확인합니다.', lines:[['c','토스포스 예약 기능 알려주세요.'],['a','네, 토스포스 예약 기능 알려드릴게요. (안내 진행)'],['c','아, 그리고 저희 이번 달 거래내역도 확인할 수 있을까요?'],['a','네, 거래내역은 가맹점 확인 후 안내가 가능해서요. 본인 확인을 위해 사업자 번호와 대표자 성함 말씀 부탁드립니다.']], r:'→ 이후 B의 1~4 흐름과 동일하게 진행'}
+};
+var CALL_OB = [
+  {t:'등록된 대표자 연락처로 발신', tag:['ok','확인 생략'], sub:'대상: 가맹점, 서류 제출한 미가맹점',
+   lines:[['a','안녕하세요, 아이샵케어입니다. 상호명 [아샵카페] 맞으신가요? 남겨주신 [문의 내용] 건으로 연락드렸습니다. (or 통화 요청 주셔서 연락드렸습니다.)'],['c','—']],
+   r:{k:'ok', t:'→ 확인 없이 모든 문의에 대응 (본인인증된 대표자 연락처라 상호 언급 예외 허용)'}},
+  {t:'담당자 번호로 발신', tag:['warn','사업자번호 + 대표자 성함'], sub:'공통 도입',
+   lines:[['a','안녕하세요, 아이샵케어입니다. 연락 요청 주셔서 전화드렸습니다. 확인을 위해 사업자 번호와 대표자 성함 말씀 부탁드립니다.']],
+   branches:[
+     {k:'ok', t:'1 · 사업자번호 + 대표자 성함 확인됨', lines:[['c','000-00-00000, 김아샵입니다.'],['a','확인 감사합니다. 남겨주신 [문의 내용] 건으로 연락드렸습니다.']], r:'→ 대표자 연락처 발신과 동일하게 대응'},
+     {k:'warn', t:'2 · 사업자번호만 앎 (대표자 성함 모름)', lines:[['c','사업자번호는 000-00-00000인데, 대표자 성함은 모르겠어요.'],['a','그럼 매장 주소를 동·호수 등 상세주소까지 말씀 부탁드립니다.'],['c','○○시 ○○구 ○○○, 2층입니다.'],['a','확인 감사합니다. 남겨주신 [문의 내용] 건으로 연락드렸습니다.']], r:'→ 상세주소 일치 시 대응 / 불일치 시 단순 문의만 안내'},
+     {k:'bad', t:'3 · 사업자번호 모름', lines:[['c','잘 모르겠어요.'],['a','사업자번호는 토스포스나 프론트의 매장 정보, 영수증, 매장에 부착된 사업자등록증에서 확인하실 수 있어요. 확인 가능하실까요?'],['c','지금은 확인이 어려워요.'],['a','네, 가맹점 정보 확인이 어려운 경우 일부 상담이 제한될 수 있어요. 단순 이용 문의는 바로 도와드리고, 계약·거래내역 등은 대표님 또는 확인 가능한 담당자분을 통해 다시 문의 부탁드립니다.']], r:'→ 단순 문의만 안내, 정보 확인 필요 문의는 안내 불가'}
+   ]},
+  {t:'서류 미제출 미가맹점', tag:['dark','주문자 정보만 있음'], sub:null,
+   lines:[['a','안녕하세요, 아이샵케어입니다. 연락 요청 주셔서 전화드렸습니다.'],['c','—'],['a','대표님, 우선 본인 확인을 위해 주문자 성함과 주문자 핸드폰 번호 말씀 부탁드립니다.']],
+   r:{k:'dark', t:'→ 주문자 정보 확인 후 대응'}}
+];
+
+var CALL_STEPS = [
+  {g:'시스템 접속 · 상태 설정', items:[
+    ['콜 시스템 접속 및 헤드셋 사용','콜라비 접속 및 헤드셋 사용 방법','콜라비 접속, 헤드셋 착용 방법 및 주의사항','본인 계정으로 콜라비 정상 접속 확인하기','step-1'],
+    ['퓨렌스 접속 (타 부서 녹취 청취)','타 부서 녹취를 들을 수 있는 사이트 (기존 콜 시스템과 별도)\n접속 계정 : CX 업무처리기반 시트 → [팀원 관리] 탭에서 팀원별 계정 확인 → 본인에게 지정된 계정으로 사용','퓨렌스 계정 확인 및 사용 방법','퓨렌스 계정 확인 후 로그인 및 타 부서 녹취콜 청취해보기','furence'],
+    ['상담원 상태','상태 변경 (식사/휴식/다른업무중/교육)','상태 변경 메뉴 위치 및 변경 시점 설명','직접 상태 변경해보기','step-2'],
+    ['스케줄 변경 슬랙 공유','10분 이상 후처리하는 경우에만 #cx-스케줄 슬랙 채널 공유 필수','#cx-스케줄 슬랙 채널 공유 시연','사유와 함께 #cx-스케줄 슬랙 채널에 직접 공유해보기','step-3']
+  ]},
+  {g:'인입 · 첫 응대', items:[
+    ['인입 시 팝업 & 고객 정보 확인','콜 인입 시 화면 팝업 확인 방법','고객 정보 팝업 노출 시 정보 확인 및 미확인 구분','인입 시 팝업 확인하기','step-4'],
+    ['첫 인사 & 고객 정보 확인','첫 인사 & 고객정보 확인 절차','고객정보가 확인되는 경우와 확인되지 않는 경우의 구분','인사말 및 고객정보 수칙 숙지','step-5']
+  ]},
+  {g:'통화 · 상담 처리', items:[
+    ['상담 태그 및 유형 분류','콜 종료 후 콜라비 내 유형별 선택','상담 태그 분류 기준','문의 유형별 태그 부착 기준 파악하기','step-6'],
+    ['통화 중 대기','고객과 통화 중 확인이 필요한 경우 [음소거] 방법','전화기 [음소거] 위치 안내','통화 중 대기 시 외부 소리가 들어가지 않도록 [음소거] 필수 숙지','step-7'],
+    ['콜 상담 이력 작성법','인입 번호 / 고객 문의 내용 / 처리 내용','필수 내용 기재 및 고객 정보 미등록 매장 [주문번호] 기재 시연','상담 이력 작성 양식 및 필수 포함 항목 관찰','step-8'],
+    ['후처리 시간 관리','통화 종료 후 이력 작성 시간(후처리) 내 빠르게 정리','통화 후 후처리 상태로 방치하지 않고 다음 콜 대기로 전환 시연','후처리 시간 관리 및 대기 전환 프로세스 관찰','step-9']
+  ]},
+  {g:'민원 · 긴급 대응', items:[
+    ['강성 민원 발생 시','민원 건에 대한 경고 멘트 3단계 및 민원공유 채널 기재\n(아래 ⚠️ 경고 멘트 3단계 참고)','민원 건에 대한 경고 멘트 3단계 및 민원공유 채널 기재 시연','민원 발생 시 대응 멘트 및 절차 관찰','step-10'],
+    ['특이사항/긴급 건 슬랙 보고','긴급 장애/시스템 오류 건 발생 시 슬랙 채널 공유','이슈 발생 시 슬랙 #cx_업무협업 채널에 즉시 공유 시연','긴급 이슈 발생 시 보고 채널 및 양식 확인','step-11']
+  ]},
+  {g:'마무리 · 실전 (역동석 준비)', items:[
+    ['종료 인사 멘트','통화 종료 시 멘트','"추가 문의사항 없으실까요?"\n"네, 감사합니다."','통화 마감 인사 멘트 및 매너 숙지','step-12'],
+    ['실제 인입 콜 전체 프로세스','콜 인입부터 인사 → 정보 확인 → 응대 → 이력 작성 → 상담 유형 지정까지','실제 인입 건 전체 과정을 처음부터 끝까지 직접 보여주며 상세 안내','담당자의 실제 통화 흐름을 들으며 전체 절차 최종 정리','step-13']
+  ]}
+];
+var CALL_WARN = [
+  '아이샵케어는 산업안전보건법에 따른 고객응대근로자 보호조치에 따라 상담원을 보호하고 있습니다.\n원활한 상담을 위하여 ○○ 사용은 자제 부탁드리며 문의사항에 대해 확인 부탁드립니다.',
+  '고객님의 불편함은 이해됩니다. 다만, 지속적으로 ○○ 사용이나 문의사항과 관련 없는 말씀을 하실 경우 통화가 종료될 수 있는 점 안내드립니다.',
+  '고객님, 지속적인 ○○ 사용 및 문의사항과 관련 없는 말씀을 하시어 통화 먼저 종료하는 점 양해 부탁드립니다. 추후 원활한 상담이 가능하실 때 재문의 부탁드립니다.'
+];
+function renderComplaint(){
+  var box = document.getElementById('call-warn-body'); box.innerHTML = '';
+  var c = makeCard('call-warn','⚠️','강성 민원 경고 멘트 3단계','욕설·반말·업무방해 시 순서대로 안내 · 공유 채널 #ishopcare_민원공유');
+  c.body.classList.add('sc-body');
+  c.body.appendChild(el('div','wn-lead','욕설·반말·업무방해 민원이 들어오면 아래 ①→②→③ 순서로 안내해요.'));
+  var g = el('div','wn-grid');
+  CALL_WARN.forEach(function(t, i){
+    var w = el('div','wn-step s' + (i+1));
+    var h = el('div','wn-h'); h.appendChild(el('span','wn-n', '①②③'.charAt(i))); h.appendChild(el('span','wn-t', (i+1) + '차 경고'));
+    h.appendChild(el('span','wn-mac','경고_욕설_반말_업무방해'));
+    w.appendChild(h); w.appendChild(el('div','wn-body', t)); g.appendChild(w);
+  });
+  c.body.appendChild(g);
+  var ul = el('ul','nlist wn-notes');
+  [['!','명확한 경고 멘트 없이 통화를 종료하지 않도록 유의해주세요.'],
+   ['!','욕설·상급자 통화 요청·심리적으로 감당하기 어려운 수준의 응대가 발생하면, 지체 없이 리더에게 2차 대응으로 즉시 이관해주세요. (오래 붙잡지 말고, 바로 넘겨주세요!)'],
+   ['','민원 공유 채널 : #ishopcare_민원공유']].forEach(function(n){
+    var li; if(n[0]){ li = el('li','strong'); li.appendChild(el('span','nt-tag','중요')); }
+    else { li = el('li'); }
+    li.appendChild(el('span','nt-tx', n[1])); ul.appendChild(li);
+  });
+  c.body.appendChild(ul);
+  box.appendChild(c.card);
+}
+
+/* ───────── 콜 렌더 ───────── */
+function dlg(lines){
+  var box = el('div','cs-dlg');
+  lines.forEach(function(l){
+    var p = el('div','cs-line');
+    p.appendChild(el('span','cs-who ' + l[0], l[0] === 'a' ? '상담원' : '고객'));
+    p.appendChild(document.createTextNode(' ' + l[1]));
+    box.appendChild(p);
+  });
+  return box;
+}
+function branch(b){
+  var w = el('div','cs-br ' + b.k);
+  w.appendChild(el('div','cs-br-t', b.t));
+  w.appendChild(dlg(b.lines));
+  if(b.r) w.appendChild(el('div','cs-res ' + b.k, b.r));
+  return w;
+}
+function panel(title, tag){
+  var p = el('div','cs-panel');
+  var h = el('div','cs-ph'); h.appendChild(el('div','cs-pt', title));
+  if(tag) h.appendChild(el('span','cs-ptag ' + (tag[0]||''), tag[1]));
+  p.appendChild(h); return p;
+}
+function chips(rows){
+  var w = el('div','cs-chips');
+  rows.forEach(function(r){
+    var row = el('div','cs-chip-row');
+    row.appendChild(el('span','cs-chip ' + r[0], r[1]));
+    row.appendChild(el('span','cs-chip-d', r[2]));
+    w.appendChild(row);
+  });
+  return w;
+}
+function sidePanels(mode){
+  var side = el('div','cs-side');
+  if(mode === 'ob'){
+    var p0 = panel('OB 구분 기준', ['', '발신 번호 기준']);
+    var w = el('div','cs-obk');
+    [['ok','등록된 대표자 연락처','가맹점, 서류 제출 미가맹점 → 확인 생략'],['warn','담당자 번호','사업자번호 + 대표자 성함 확인'],['dark','서류 미제출 미가맹점','주문자 정보 확인']].forEach(function(r){
+      var it = el('div','cs-obk-i'); it.appendChild(el('span','cs-chip ' + r[0], r[1])); it.appendChild(el('div','cs-chip-d', r[2])); w.appendChild(it);
+    });
+    p0.appendChild(w); side.appendChild(p0);
+  }
+  var p1 = panel('확인 기준');
+  p1.appendChild(chips([['ok','단순 문의','확인 없이 바로 안내'],['navy','필수','사업자번호'],['gray','대체 가능','대표자 성함 → 상세주소(동·호수 포함)'],['badl','확인 불가','정보 확인 필요 문의 안내 불가'],['dark','서류 미제출','주문자 정보로 확인']]));
+  side.appendChild(p1);
+  var p2 = panel('문의 유형 분류');
+  var tw = el('div','cs-types');
+  [['단순 문의','사용법, 기능 안내(예: 토스포스 예약 기능), 일반 정책','불필요','ok'],['정보 확인 필요 문의','계약(계약서·CMS·해지 등), 제신고, 거래내역(부가세 포함), 기기추가, 주문취소','필요','badl']].forEach(function(r){
+    var it = el('div','cs-type'); var h = el('div','cs-type-h');
+    h.appendChild(el('span','cs-type-n', r[0])); h.appendChild(el('span','cs-chip sm ' + r[3], '확인 ' + r[2]));
+    it.appendChild(h); it.appendChild(el('div','cs-chip-d', r[1])); tw.appendChild(it);
+  });
+  p2.appendChild(tw); side.appendChild(p2);
+  var p3 = panel('매장 정보 확인 방법', ['', '고객 안내용']);
+  var ul = el('ul','cs-ul');
+  ['토스포스 또는 프론트 매장 정보 (상호·주소·사업자번호)','영수증 출력','매장 내 부착 사업자등록증'].forEach(function(x){ ul.appendChild(el('li',null,x)); });
+  p3.appendChild(ul); side.appendChild(p3);
+  var p4 = panel('절차 번거로움 호소 · 불만 시'); p4.classList.add('warmp');
+  p4.appendChild(el('div','cs-quote','네, 대표님. 기존보다 확인 과정이 늘어나 다소 번거로우실 텐데요. 다만, 가맹점의 안전한 정보를 위해 꼭 거쳐야 하는 과정이며, 모든 가맹점에 동일하게 적용되는 필수 확인 절차이오니 양해 부탁드립니다.'));
+  p4.appendChild(el('div','cs-tip','💡 대표님이 입력한 정보가 맞더라도, 정보 대조를 위한 2차 확인이라는 점을 양해 구해주세요.\n예) 카드사에 연락할 때도 가맹점번호·사업자번호를 넣지만, 2차 확인을 위해 생년월일·계좌번호 등을 확인한 뒤 상담이 진행돼요.'));
+  side.appendChild(p4);
+  return side;
+}
+function ibMain(){
+  var m = el('div','cs-main');
+  var p = panel('IB 본인 확인', ['', '문의 내용에 따라 확인']);
+  p.appendChild(el('div','cs-lbl','공통 도입')); p.appendChild(dlg(CALL_IB.intro));
+  [CALL_IB.A, CALL_IB.B].forEach(function(s, i){
+    var h = el('div','cs-sec'); h.appendChild(el('span','cs-badge ' + (i ? 'bad' : 'ok'), s.badge)); h.appendChild(el('span','cs-sec-d', s.desc));
+    p.appendChild(h);
+    if(i === 0) p.appendChild(branch({k:'ok', t:'예시', lines:s.lines, r:s.result}));
+    else { var d = dlg(s.lines); d.classList.add('cs-dlg-top'); p.appendChild(d); CALL_IB.branches.forEach(function(b){ p.appendChild(branch(b)); }); }
+  });
+  var sw = el('div','cs-switch');
+  var st = el('div','cs-switch-t'); st.appendChild(el('b',null,CALL_IB.switchBox.t + ' ')); st.appendChild(document.createTextNode(CALL_IB.switchBox.d));
+  sw.appendChild(st); var d2 = dlg(CALL_IB.switchBox.lines); d2.classList.add('white'); sw.appendChild(d2);
+  sw.appendChild(el('div','cs-res blue', CALL_IB.switchBox.r));
+  p.appendChild(sw);
+  m.appendChild(p); return m;
+}
+function obMain(){
+  var m = el('div','cs-main');
+  CALL_OB.forEach(function(s){
+    var p = panel(s.t, s.tag);
+    if(s.sub) p.appendChild(el('div','cs-lbl', s.sub));
+    p.appendChild(dlg(s.lines));
+    if(s.r) p.appendChild(el('div','cs-res ' + s.r.k, s.r.t));
+    if(s.branches) s.branches.forEach(function(b){ p.appendChild(branch(b)); });
+    m.appendChild(p);
+  });
+  return m;
+}
+function renderCallScript(){
+  var box = document.getElementById('call-script-body'); box.innerHTML = '';
+  box.appendChild(el('div','sec-label','CX 콜 스크립트 · 본인 확인 기준'));
+  var c = makeCard('call-script','🎧','콜 스크립트 · 고객 정보 확인','IB 인바운드 · OB 아웃바운드 상황별 예시');
+  c.body.classList.add('sc-body');
+
+  // 개요
+  var ov = el('div','cs-ov');
+  [['목적','가맹점 정보의 안전한 관리와 상담 응대 기준 통일'],['적용 범위','고객센터 전화 상담 (IB 인바운드 · OB 아웃바운드)'],['AS-IS','별도 확인 절차 없이 진행'],['TO-BE','문의 내용 파악 → 정보 확인 필요 시 가맹점 정보 확인 → 문의 유형별 안내 범위에 따라 상담']].forEach(function(r){
+    var it = el('div','cs-ov-i'); it.appendChild(el('div','cs-ov-k', r[0])); it.appendChild(el('div','cs-ov-v', r[1])); ov.appendChild(it);
+  });
+  c.body.appendChild(ov);
+
+  // 기본 원칙
+  var pr = el('div','cs-princ');
+  pr.appendChild(el('div','cs-princ-t','기본 원칙'));
+  var pl = el('ul','cs-princ-l');
+  [['선언급 금지','상담원은 상호명·대표자 성함·주소 등 가맹점 정보를 먼저 말하지 않고, 고객이 말한 내용을 시스템과 대조합니다.'],
+   ['문의 우선','문의 내용을 먼저 듣고, 정보 확인이 필요한 문의일 때만 확인 절차를 진행합니다. (최초에 먼저 확인해도 무방)'],
+   ['대표자·담당자 동일','정보가 확인되면 대표자 여부와 관계없이 담당자에게도 동일하게 안내·처리합니다.']].forEach(function(r){
+    var li = el('li'); li.appendChild(el('b',null,r[0])); li.appendChild(document.createTextNode(' ' + r[1])); pl.appendChild(li);
+  });
+  pr.appendChild(pl); c.body.appendChild(pr);
+
+  // IB / OB 전환
+  var mode = load('callmode','ib');
+  var seg = el('div','cs-seg');
+  var bIb = el('button','cs-seg-b','IB 인바운드'), bOb = el('button','cs-seg-b','OB 아웃바운드');
+  seg.appendChild(bIb); seg.appendChild(bOb); c.body.appendChild(seg);
+  var grid = el('div','cs-grid'); c.body.appendChild(grid);
+  function show(m){
+    mode = m; save('callmode', m);
+    bIb.classList.toggle('on', m === 'ib'); bOb.classList.toggle('on', m === 'ob');
+    grid.innerHTML = '';
+    grid.appendChild(m === 'ib' ? ibMain() : obMain());
+    grid.appendChild(sidePanels(m));
+  }
+  bIb.addEventListener('click', function(){ show('ib'); });
+  bOb.addEventListener('click', function(){ show('ob'); });
+  show(mode === 'ob' ? 'ob' : 'ib');
+  box.appendChild(c.card);
+}
+function renderCall(){
+  buildRulesCard('call-rules-body', 'CX 콜 운영 기준', 'call-rules', '콜 운영 기준', CALL_RULES);
+  renderCallScript();
+  buildStepsCard('call', 'call-steps-body', 'CX 콜 실무 단계별(STEP) 리스트', 'call-steps', '동석 안내 · STEP 1 ~ 14 · 묶음 제목을 누르면 접혀요', CALL_STEPS, CALL_STEPS_GUIDE_HTML);
+  renderComplaint();
+  updProg();
+}
 
 /* ───────── 저장소 (이 브라우저) ───────── */
 var NS = 'cxguide_';
 function load(k, d){ try{ var v = localStorage.getItem(NS+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
 function save(k, v){ try{ localStorage.setItem(NS+k, JSON.stringify(v)); }catch(e){} }
 var checks = load('checks', {});
-var memos  = load('memos', {});
-var cols   = load('cols', {});
+var cols   = {};   // 접기 상태는 저장하지 않음 → 열 때마다 카드가 모두 접힌 상태로 시작
 var curTab = load('tab', 'chat');
 
 function toast(msg, type){
@@ -485,7 +798,7 @@ function autoResize(t){ t.style.height='auto'; t.style.height=t.scrollHeight+'px
 /* ───────── 접기 카드 ───────── */
 function makeCard(id, numText, title, sub){
   var card = el('div','card'); card.id = id;
-  if(cols[id]) card.classList.add('col');
+  if(cols[id] !== false) card.classList.add('col');
   var ch = el('div','ch');
   var chl = el('div','chl');
   chl.appendChild(el('div','cnum',numText));
@@ -497,66 +810,26 @@ function makeCard(id, numText, title, sub){
   ch.appendChild(chl); ch.appendChild(right);
   ch.addEventListener('click', function(){
     card.classList.toggle('col');
-    cols[id] = card.classList.contains('col'); save('cols', cols);
+    cols[id] = card.classList.contains('col');
   });
   var cb = el('div','cb');
   card.appendChild(ch); card.appendChild(cb);
   return {card:card, body:cb, badge:badge};
 }
 
-/* ───────── 메모 ───────── */
-function buildMemo(id, onToggle){
-  var btn = el('button','memo-btn');
-  var form = el('div','memo-form');
-  var ta = el('textarea','memo-ta'); ta.placeholder = '이 항목에 대한 메모를 자유롭게 남겨보세요...';
-  ta.addEventListener('input', function(){ autoResize(ta); });
-  var acts = el('div','memo-actions');
-  var sv = el('button','memo-save','저장'), cc = el('button','memo-cancel','취소');
-  acts.appendChild(sv); acts.appendChild(cc); form.appendChild(ta); form.appendChild(acts);
-  var view = el('div','memo-view');
-  [form, view].forEach(function(x){ x.addEventListener('click', function(e){ e.stopPropagation(); }); });
-  function sync(){ onToggle(form.classList.contains('open') || view.classList.contains('open')); }
-
-  function render(){
-    var txt = memos[id] || '';
-    btn.textContent = txt ? '📌 메모 확인' : '메모';
-    btn.classList.toggle('has-memo', !!txt);
-    view.innerHTML = '';
-    if(txt){
-      var b = el('div','memo-bubble');
-      b.appendChild(el('span',null,'📌'));
-      b.appendChild(el('span','memo-bubble-text',txt));
-      var ed = el('button','memo-edit','수정'), dl = el('button','memo-edit','삭제'); dl.style.color = '#ef4444';
-      ed.addEventListener('click', function(){ view.classList.remove('open'); ta.value = memos[id]; form.classList.add('open'); sync(); setTimeout(function(){ ta.focus(); autoResize(ta); },0); });
-      dl.addEventListener('click', function(){
-        if(!confirm('메모를 삭제할까요?')) return;
-        delete memos[id]; save('memos', memos); render(); sync(); toast('메모가 삭제됐어요','ok');
-      });
-      b.appendChild(ed); b.appendChild(dl); view.appendChild(b);
-    } else view.classList.remove('open');
-  }
-  btn.addEventListener('click', function(e){
-    e.stopPropagation();
-    if(memos[id]){ view.classList.toggle('open'); form.classList.remove('open'); }
-    else { var o = form.classList.toggle('open'); if(o){ ta.value=''; setTimeout(function(){ ta.focus(); autoResize(ta); },0); } }
-    sync();
-  });
-  sv.addEventListener('click', function(){
-    var v = ta.value.trim();
-    if(!v){ toast('메모 내용을 입력해주세요','err'); return; }
-    memos[id] = v; save('memos', memos); form.classList.remove('open'); render(); sync(); toast('메모가 저장됐어요','ok');
-  });
-  cc.addEventListener('click', function(){ form.classList.remove('open'); sync(); });
-  render();
-  return {btn:btn, form:form, view:view};
-}
-
 function notesList(notes){
   var ul = el('ul','nlist');
   notes.forEach(function(note){
-    var strong = note.charAt(0) === '!';
-    var li = el('li', strong ? 'strong' : null);
-    richText(li, strong ? note.slice(1) : note);
+    var li;
+    if(note.charAt(0) === '!'){                       // 중요 (금지·필수)
+      li = el('li','strong'); li.appendChild(el('span','nt-tag','중요'));
+      var tx = el('span','nt-tx'); richText(tx, note.slice(1)); li.appendChild(tx);
+    } else if(/^["“]/.test(note)){                    // 안내 멘트
+      li = el('li','say'); li.appendChild(el('span','nt-ico','💬'));
+      var sx = el('span','nt-tx'); richText(sx, note.replace(/^["“]|["”]$/g,'')); li.appendChild(sx);
+    } else {                                          // 일반
+      li = el('li'); var nx = el('span','nt-tx'); richText(nx, note); li.appendChild(nx);
+    }
     ul.appendChild(li);
   });
   return ul;
@@ -567,46 +840,49 @@ function td(cls, content){
   return c;
 }
 
-/* ───────── 채팅 탭 렌더 ───────── */
-var stepGroups = []; // {title, ids, cnt, rowId, nav}
-function renderChat(){
-  /* 1) 운영 기준 표 */
-  var rb = document.getElementById('rules-body'); rb.innerHTML = '';
-  rb.appendChild(el('div','sec-label','CX 채팅 운영 기준'));
-  var total = 0; CHAT_RULES.forEach(function(g){ total += g.items.length; });
-  var rc = makeCard('chat-rules', '📋', '채팅 운영 기준', CHAT_RULES.length + '개 구분 · ' + total + '개 항목');
+/* ───────── 운영 기준 표 (공용) ───────── */
+function buildRulesCard(boxId, label, cardId, title, data){
+  var rb = document.getElementById(boxId); rb.innerHTML = '';
+  rb.appendChild(el('div','sec-label',label));
+  var total = 0; data.forEach(function(g){ total += g.items.length; });
+  var rc = makeCard(cardId, '📋', title, data.length + '개 구분 · ' + total + '개 항목');
   rc.body.classList.add('tb-body');
   var wrap = el('div','tbl-wrap'), t = el('table','gt rules');
   t.innerHTML = '<colgroup><col class="c1"><col class="c2"><col class="c3"><col></colgroup><thead><tr><th>구분</th><th>운영 세부 항목</th><th>운영 규칙</th><th>유의사항</th></tr></thead>';
   var tb = el('tbody');
-  CHAT_RULES.forEach(function(g, gi){
+  data.forEach(function(g, gi){
     g.items.forEach(function(it, ii){
       var tr = el('tr');
-      if(ii === 0){ var c = td('cat', g.ico + ' ' + g.g); c.rowSpan = g.items.length; c.id = 'rule-g' + gi; tr.appendChild(c); }
+      if(ii === 0){ var c = td('cat', g.ico + ' ' + g.g); c.rowSpan = g.items.length; tr.appendChild(c); }
       tr.appendChild(td('strong-t', it[0]));
-      tr.appendChild(td(null, it[1]));
+      var strong = it[1].charAt(0) === '!';
+      tr.appendChild(td(strong ? 'deny' : null, strong ? it[1].slice(1) : it[1]));
       tr.appendChild(td(null, it[2].length ? notesList(it[2]) : null));
       tb.appendChild(tr);
     });
   });
   t.appendChild(tb); wrap.appendChild(t); rc.body.appendChild(wrap);
   rb.appendChild(rc.card);
+}
 
-  /* 2) STEP 체크리스트 표 */
-  var sb = document.getElementById('steps-body'); sb.innerHTML = '';
-  stepGroups = [];
-  sb.appendChild(el('div','sec-label','CX 채팅 실무 단계별(STEP) 체크리스트'));
-  var sc = makeCard('chat-steps', '✅', 'STEP 체크리스트', '동석 안내 · STEP 1 ~ 23 · 줄을 누르면 체크, 묶음 제목을 누르면 접혀요');
+/* ───────── STEP 체크리스트 표 (공용) ───────── */
+var TABS = {chat:{groups:[], badge:null}, call:{groups:[], badge:null}};
+function buildStepsCard(tab, boxId, label, cardId, sub, steps, guideHtml){
+  var T = TABS[tab]; T.groups = [];
+  var gpre = tab === 'chat' ? 'step-g' : 'call-step-g';   // 채팅은 기존 저장 키 유지
+  var sb = document.getElementById(boxId); sb.innerHTML = '';
+  sb.appendChild(el('div','sec-label',label));
+  var sc = makeCard(cardId, '📝', 'STEP 리스트', sub);
   sc.body.classList.add('tb-body');
-  stepsBadge = sc.badge;
-  var guide = el('div','steps-guide'); guide.innerHTML = STEPS_GUIDE_HTML; sc.body.appendChild(guide);
+  T.badge = sc.badge;
+  if(guideHtml){ var guide = el('div','steps-guide'); guide.innerHTML = guideHtml; sc.body.appendChild(guide); }
   var w2 = el('div','tbl-wrap'), t2 = el('table','gt steps');
-  t2.innerHTML = '<colgroup><col class="k1"><col class="k2"><col class="k3"><col><col><col><col class="k7"></colgroup><thead><tr><th></th><th>단계</th><th>체크 항목</th><th>실무 세부 가이드 및 포인트</th><th class="h-tr">👩‍🏫 동석 담당자 역할</th><th class="h-nw">🙋 신규 입사자 역할</th><th>메모</th></tr></thead>';
+  t2.innerHTML = '<colgroup><col class="k2"><col class="k3"><col><col><col></colgroup><thead><tr><th>단계</th><th>세부 항목</th><th>실무 세부 가이드 및 포인트</th><th class="h-tr">👩‍🏫 동석 담당자 역할</th><th class="h-nw">🙋 신규 입사자 역할</th></tr></thead>';
   var b2 = el('tbody'); var n = 0;
-  CHAT_STEPS.forEach(function(g, gi){
-    var gkey = 'step-g' + gi;
-    var gr = el('tr','grow' + (cols[gkey] ? ' gcol' : '')); var gtd = el('td'); gtd.colSpan = 7; gtd.id = gkey;
-    var cnt = el('span','gcnt'); gtd.appendChild(cnt);
+  steps.forEach(function(g, gi){
+    var gkey = gpre + gi;
+    var gr = el('tr','grow' + (cols[gkey] ? ' gcol' : '')); var gtd = el('td'); gtd.colSpan = 5; gtd.id = gkey;
+    var cnt = el('span','gcnt', g.items.length + '개'); gtd.appendChild(cnt);
     gtd.appendChild(el('span','gtog','▾'));
     gtd.appendChild(document.createTextNode((gi+1) + '. ' + g.g));
     gr.appendChild(gtd); b2.appendChild(gr);
@@ -616,56 +892,36 @@ function renderChat(){
       gr.classList.toggle('gcol', c);
       grows.forEach(function(r){ r.classList.toggle('ghide', c); });
       if(c) cols[gkey] = true; else delete cols[gkey];
-      save('cols', cols);
     });
     var ids = [];
     g.items.forEach(function(it){
-      n++; var id = 'chat-step-' + n; ids.push(id);
-      var tr = el('tr','srow' + (checks[id] ? ' ck' : ''));
-      var c0 = el('td'); c0.appendChild(el('div','tcb')); tr.appendChild(c0);
+      n++; var id = tab + '-' + (it[4] || ('step-' + n)); ids.push(id);
+      var tr = el('tr','srow');
       var c1 = el('td'); c1.appendChild(el('span','stepno','STEP ' + n)); tr.appendChild(c1);
       tr.appendChild(td('strong-t', it[0]));
       var cp = td(null, it[1]); cp.style.whiteSpace = 'pre-line'; tr.appendChild(cp);
       var ct = td('c-tr', it[2]); ct.style.whiteSpace = 'pre-line'; tr.appendChild(ct);
-      tr.appendChild(td('c-nw', it[3]));
-      var mrow = el('tr','mrow'); var mtd = el('td'); mtd.colSpan = 7; mrow.appendChild(mtd);
-      var memo = buildMemo(id, function(open){ mrow.classList.toggle('show', open); });
-      var c6 = el('td'); c6.appendChild(memo.btn); tr.appendChild(c6);
-      mtd.appendChild(memo.form); mtd.appendChild(memo.view);
-      tr.addEventListener('click', function(e){
-        if(e.target.closest('button')) return;
-        if(checks[id]) delete checks[id]; else checks[id] = true;
-        save('checks', checks);
-        tr.classList.toggle('ck', !!checks[id]);
-        updProg();
-      });
-      if(cols[gkey]){ tr.classList.add('ghide'); mrow.classList.add('ghide'); }
-      grows.push(tr, mrow);
-      b2.appendChild(tr); b2.appendChild(mrow);
+      var cn = td('c-nw', it[3]); cn.style.whiteSpace = 'pre-line'; tr.appendChild(cn);
+      if(cols[gkey]) tr.classList.add('ghide');
+      grows.push(tr);
+      b2.appendChild(tr);
     });
-    stepGroups.push({title:g.g, ids:ids, cnt:cnt, rowId:'step-g' + gi});
+    T.groups.push({ids:ids, cnt:cnt});
   });
   t2.appendChild(b2); w2.appendChild(t2); sc.body.appendChild(w2);
   sb.appendChild(sc.card);
+}
+
+/* ───────── 채팅 탭 렌더 ───────── */
+function renderChat(){
+  buildRulesCard('rules-body', 'CX 채팅 운영 기준', 'chat-rules', '채팅 운영 기준', CHAT_RULES);
+
+  buildStepsCard('chat', 'steps-body', 'CX 채팅 실무 단계별(STEP) 리스트', 'chat-steps', '동석 안내 · STEP 1 ~ 23 · 묶음 제목을 누르면 접혀요', CHAT_STEPS, STEPS_GUIDE_HTML);
   updProg();
 }
-var stepsBadge = null;
 
-/* ───────── 진행률 ───────── */
-function updProg(){
-  var total = 0, done = 0;
-  stepGroups.forEach(function(g){
-    var d = g.ids.filter(function(id){ return checks[id]; }).length;
-    total += g.ids.length; done += d;
-    var full = d === g.ids.length;
-    g.cnt.textContent = d + '/' + g.ids.length; g.cnt.classList.toggle('done', full);
-  });
-  var cc = document.getElementById('chatCnt'); if(cc) cc.textContent = done + '/' + total + ' 완료';
-  if(stepsBadge){ stepsBadge.style.display = 'inline-block'; stepsBadge.textContent = done + '/' + total; stepsBadge.classList.toggle('done', total && done === total); }
-  if(curTab !== 'chat'){ total = 0; done = 0; }
-  document.getElementById('pf').style.width = total ? Math.round(done/total*100) + '%' : '0%';
-  document.getElementById('ptxt').textContent = done + '/' + total;
-}
+/* 진행률(체크) 기능은 사용하지 않음 */
+function updProg(){}
 
 /* ───────── 탭 ───────── */
 function setTab(t){
@@ -677,16 +933,6 @@ function setTab(t){
   window.scrollTo(0,0);
 }
 document.querySelectorAll('.sb-tab').forEach(function(b){ b.addEventListener('click', function(){ setTab(b.dataset.tab); }); });
-
-document.getElementById('resetBtn').addEventListener('click', function(){
-  var label = curTab === 'chat' ? '채팅' : '콜';
-  if(!confirm(label + ' 탭의 체크와 메모를 모두 지울까요?')) return;
-  Object.keys(checks).forEach(function(k){ if(k.indexOf(curTab + '-') === 0) delete checks[k]; });
-  Object.keys(memos).forEach(function(k){ if(k.indexOf(curTab + '-') === 0) delete memos[k]; });
-  save('checks', checks); save('memos', memos);
-  renderChat(); setTab(curTab);
-  toast(label + ' 탭이 초기화됐어요','ok');
-});
 
 
 /* 사이드바 접기 */
@@ -707,6 +953,7 @@ document.getElementById('resetBtn').addEventListener('click', function(){
 
 renderScripts();
 renderChat();
+renderCall();
 setTab(curTab === 'call' ? 'call' : 'chat');
 </script>
 </body>
